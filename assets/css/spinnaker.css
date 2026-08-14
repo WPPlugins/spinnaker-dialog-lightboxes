@@ -1,5 +1,5 @@
 /*
- * Spinnaker Dialog Lightboxes CSS v1.0
+ * Spinnaker Dialog Lightboxes CSS v1.2
  */
 .spinnaker-dialog-lightbox {
     position: relative;
@@ -140,8 +140,8 @@ dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button:hover {
 
 dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.left { left: 20px; top: 50%; transform: translateY(-50%); }
 dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.right { right: 20px; top: 50%; transform: translateY(-50%); }
-dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.up { top: 70px; left: 50%; transform: translateX(-50%) rotate(-90deg); }
-dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.down { bottom: 20px; left: 50%; transform: translateX(-50%) rotate(90deg); }
+dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.up { top: 70px; left: 50%; transform: translateX(-50%); }
+dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.down { bottom: 20px; left: 50%; transform: translateX(-50%); }
 
 dialog.spinnaker-dialog-lightbox .spinnaker-pdf-viewer {
     width: 90vw;

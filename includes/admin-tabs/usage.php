@@ -38,77 +38,64 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 </p>
 
 <h4><?php esc_html_e( 'Accessibility & Descriptions:', 'spinnaker-dialog-lightboxes' ); ?></h4>
-<p><?php esc_html_e( 'Spinnaker automatically detects if you have added a description. If one is found, the button label changes from "Expand" to "Expand image and description" to alert screen reader users that more information is available inside.', 'spinnaker-dialog-lightboxes' ); ?></p>
+<p><?php esc_html_e( 'Spinnaker automatically detects if you have added an image description or title. If one is found, the button label changes from "Expand" to "Expand image and description" to alert screen reader users that more information is available inside.', 'spinnaker-dialog-lightboxes' ); ?></p>
 <ul>
-    <li><strong><?php esc_html_e( 'Gutenberg/Standard:', 'spinnaker-dialog-lightboxes' ); ?></strong> 
+    <li><strong><?php esc_html_e( 'Standard Usage (Title & Alt text):', 'spinnaker-dialog-lightboxes' ); ?></strong> 
         <?php
-        /* translators: %s: caption explanation */
-        $spinnaker_usage_text_5 = esc_html__('For descriptions, use the image\'s "Title" attribute. The plugin will automatically use this text as a description. %s', 'spinnaker-dialog-lightboxes');
-        echo wp_kses_post( sprintf( 
-            $spinnaker_usage_text_5,
-            '<em>' . esc_html__('Captions will appear as visible notes in the lightbox. This is good for including credits or other information that should be visible to all users.', 'spinnaker-dialog-lightboxes') . '</em>'
-        ) ); ?>
+        $spinnaker_usage_text_5 = esc_html__('For standard descriptions, use the image\'s standard "Title" attribute or "Alt text". The plugin will automatically use this text as the full description inside the dialog.', 'spinnaker-dialog-lightboxes');
+        echo wp_kses_post( $spinnaker_usage_text_5 ); ?>
     </li>
-    <li><strong><?php esc_html_e( 'Advanced (HTML):', 'spinnaker-dialog-lightboxes' ); ?></strong> 
+    <li><strong><?php esc_html_e( 'Important Note on Captions:', 'spinnaker-dialog-lightboxes' ); ?></strong> 
         <?php
-        /* translators: 1: attribute name, 2: attribute name, 3: attribute name */
-        $spinnaker_usage_text_4 = esc_html__('Use the %1$s attribute for longer text that you don\'t want appearing as a standard browser tooltip. For credits, use %2$s and optionally %3$s.', 'spinnaker-dialog-lightboxes');
-        echo wp_kses_post( sprintf( 
-            $spinnaker_usage_text_4, 
-            '<code>data-description</code>',
-            '<code>data-credit</code>',
-            '<code>data-credit-link</code>'
-        ) ); ?>
+        $spinnaker_usage_caption_note = esc_html__('Captions attached to your images will be automatically extracted and moved inside the lightbox as a visible credit note. Please note that this process hides the caption from the main page flow.', 'spinnaker-dialog-lightboxes');
+        echo wp_kses_post( '<em>' . $spinnaker_usage_caption_note . '</em>' ); ?>
     </li>
 </ul>
+
+<div style="background-color: #fff8e1; border-left: 4px solid #ffb300; padding: 12px; margin: 20px 0;">
+    <strong>⚠️ <?php esc_html_e( 'Notice for Gutenberg Users:', 'spinnaker-dialog-lightboxes' ); ?></strong>
+    <p style="margin: 4px 0 0 0; font-size: 0.95em; line-height: 1.4;"><?php esc_html_e( 'Adding custom data attributes via Gutenberg\'s "Edit as HTML" mode will cause "Unexpected or invalid content" block validation errors. The optional attributes below are best used inside Custom HTML blocks, standard theme templates, or classic builder systems.', 'spinnaker-dialog-lightboxes' ); ?></p>
+</div>
 
 <h4>
     <?php
     /* translators: %s: HTML tag */
-    $spinnaker_usage_text_6 = esc_html__( 'Optional Attributes (add to the %s tag):', 'spinnaker-dialog-lightboxes' );
+    $spinnaker_usage_text_6 = esc_html__( 'Optional Attributes (add to the %s tag via Custom HTML templates):', 'spinnaker-dialog-lightboxes' );
     echo wp_kses_post( sprintf( $spinnaker_usage_text_6, '<code>&lt;img&gt;</code>' ) );
     ?>
 </h4>
 <ul>
     <li><code>data-description="..."</code>: 
         <?php
-        /* translators: %s: priority explanation */
-        $spinnaker_usage_text_7 = esc_html__( 'A longer description specifically for screen readers. %s', 'spinnaker-dialog-lightboxes' );
-        echo wp_kses_post( sprintf( $spinnaker_usage_text_7, '<em>' . esc_html__( 'Priority is given to this attribute over the standard Title attribute.', 'spinnaker-dialog-lightboxes' ) . '</em>' ) );
+        $spinnaker_usage_text_7 = esc_html__( 'A longer description specifically for screen readers. Note: If both a title and a data-description are provided, the fallback behavior may still cause native browser tooltips to appear.', 'spinnaker-dialog-lightboxes' );
+        echo wp_kses_post( $spinnaker_usage_text_7 );
         ?>
     </li>
     <li><code>data-credit="..."</code>: 
         <?php
-        /* translators: %s: requirement explanation */
-        $spinnaker_usage_text_8 = esc_html__( 'The text for the credit placard. %s', 'spinnaker-dialog-lightboxes' );
-        echo wp_kses_post( sprintf( $spinnaker_usage_text_8, '<em>' . esc_html__( 'Requires HTML editing mode in Gutenberg. Alternatively, you can add a caption to the image that will be used as a credit.', 'spinnaker-dialog-lightboxes' ) . '</em>' ) );
+        $spinnaker_usage_text_8 = esc_html__( 'The text for the credit placard displayed inside the lightbox.', 'spinnaker-dialog-lightboxes' );
+        echo wp_kses_post( $spinnaker_usage_text_8 );
         ?>
     </li>
     <li><code>data-credit-link="..."</code>: 
         <?php
-        /* translators: %s: requirement explanation */
-        $spinnaker_usage_text_9 = esc_html__( 'A URL to make the entire credit placard a link. %s', 'spinnaker-dialog-lightboxes' );
-        echo wp_kses_post( sprintf( $spinnaker_usage_text_9, '<em>' . esc_html__( 'Requires HTML editing mode in Gutenberg.', 'spinnaker-dialog-lightboxes' ) . '</em>' ) );
+        $spinnaker_usage_text_9 = esc_html__( 'A URL to make the entire credit placard a clickable link.', 'spinnaker-dialog-lightboxes' );
+        echo wp_kses_post( $spinnaker_usage_text_9 );
         ?>
     </li>
     <li><code>data-position="..."</code>: <?php 
         $spinnaker_position_options = [
             '<code>left</code>',
             '<code>right</code>',
-            '<code>top</code>',
-            '<code>bottom</code>',
             '<code>center</code> (default)'
         ];
-        /* translators: 1-5: position options, 6: requirement explanation */
-        $spinnaker_position_format = esc_html__('Set the initial scroll position. Options: %1$s, %2$s, %3$s, %4$s, or %5$s. %6$s', 'spinnaker-dialog-lightboxes');
+        /* translators: 1-3: position options */
+        $spinnaker_position_format = esc_html__('Set the initial scroll position for oversized images. Supported options: %1$s, %2$s, or %3$s.', 'spinnaker-dialog-lightboxes');
         $spinnaker_position_text = sprintf(
             $spinnaker_position_format,
             $spinnaker_position_options[0],
             $spinnaker_position_options[1],
-            $spinnaker_position_options[2],
-            $spinnaker_position_options[3],
-            $spinnaker_position_options[4],
-            '<em>' . esc_html__('Requires HTML editing mode in Gutenberg.', 'spinnaker-dialog-lightboxes') . '</em>'
+            $spinnaker_position_options[2]
         );
         echo wp_kses_post( $spinnaker_position_text );
     ?></li>
@@ -121,7 +108,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     echo wp_kses_post( sprintf( $spinnaker_usage_text_10, '<code>image-lightbox-trigger-es</code>' ) );
     ?>
 </p>
-<p><?php esc_html_e( 'Supported codes:', 'spinnaker-dialog-lightboxes' ); ?> <code>-es</code> (Spanish), <code>-ru</code> (Russian), <code>-vi</code> (Vietnamese), <code>-zh</code> (Chinese), <code>-ar</code> (Arabic), <code>-ko</code> (Korean), <code>-so</code> (Somali).</p>
+<p><?php esc_html_e( 'Supported codes:', 'spinnaker-dialog-lightboxes' ); ?> <code>-es</code> (Spanish), <code>-sp</code> (Spanish alt), <code>-ru</code> (Russian), <code>-vi</code> (Vietnamese), <code>-zh</code> (Chinese), <code>-ar</code> (Arabic), <code>-ko</code> (Korean), <code>-so</code> (Somali).</p>
 
 <h4><?php esc_html_e( 'Example HTML:', 'spinnaker-dialog-lightboxes' ); ?></h4>
 <pre><code><?php
