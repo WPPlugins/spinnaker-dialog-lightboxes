@@ -1,19 +1,21 @@
 /**
- * Spinnaker Dialog Lightboxes JS v1.0
- * Handles all frontend interactions for both image and PDF lightboxes.
- * Includes full accessibility (a11y), internationalization (i18n), and smart description detection.
+ * Spinnaker Dialog Lightboxes JS 1.1.0
  */
 document.addEventListener('DOMContentLoaded', function() {
-
     // --- Global Settings & Data ---
     const settings = window.spinnakerData || {
         ajax_url: '',
+        nonce: '',
         post_url: window.location.href,
         post_title: document.title
     };
 
     let lastFocusedElement; 
+    let scrollPosition = 0;
 
+    /**
+     * Calculates the width of the browser's scrollbar.
+     */
     function getScrollbarWidth() {
         const outer = document.createElement('div');
         outer.style.visibility = 'hidden';
@@ -24,6 +26,43 @@ document.addEventListener('DOMContentLoaded', function() {
         const scrollbarWidth = (outer.offsetWidth - inner.offsetWidth);
         outer.parentNode.removeChild(outer);
         return scrollbarWidth;
+    }
+
+    /**
+     * Toggles background scrolling and compensates for scrollbar width.
+     * Uses a fixed-position lock to prevent the page from jumping to the top.
+     */
+    function toggleBackgroundScrolling(disable) {
+        const html = document.documentElement;
+        const body = document.body;
+
+        if (disable) {
+            // Capture current scroll position
+            scrollPosition = window.pageYOffset || html.scrollTop;
+            const scrollbarWidth = getScrollbarWidth();
+            
+            // Add padding to prevent horizontal "shiver" when scrollbar disappears
+            body.style.paddingRight = `${scrollbarWidth}px`;
+            
+            // Lock the body at the current scroll position using fixed positioning.
+            // This prevents the browser from jumping to the top of the page.
+            body.style.top = `-${scrollPosition}px`;
+            body.style.position = 'fixed';
+            body.style.width = '100%';
+            
+            // Ensure overflow is hidden on the HTML element for theme compatibility
+            html.style.overflow = 'hidden';
+        } else {
+            // Remove the fixed-position lock
+            body.style.position = '';
+            body.style.top = '';
+            body.style.width = '';
+            body.style.paddingRight = '';
+            html.style.overflow = '';
+            
+            // Manually restore the scroll position
+            window.scrollTo(0, scrollPosition);
+        }
     }
 
     /**
@@ -40,153 +79,153 @@ document.addEventListener('DOMContentLoaded', function() {
                 expand: 'Ampliar', 
                 expand_image: 'Ampliar imagen', 
                 expand_image_desc: 'Ampliar imagen y descripción', 
-                'image and description': 'imagen y descripción',
-                'untitled': 'Sin título',
-                'image_dialog_label': 'Vista de imagen y descripción',
+                'image and description': 'imagen y descripción', 
+                untitled: 'Sin título',
+                'image_dialog_label': 'Vista de imagen y descripción', 
                 'full_desc_prefix': 'Descripción completa de la imagen:',
-                'close_dialog': 'Cerrar diálogo',
+                'close_dialog': 'Cerrar diálogo', 
                 'scroll_left': 'Desplazar a la izquierda',
-                'scroll_right': 'Desplazar a la derecha',
+                'scroll_right': 'Desplazar a la derecha', 
                 'scroll_up': 'Desplazar hacia arriba',
-                'scroll_down': 'Desplazar hacia abajo',
+                'scroll_down': 'Desplazar hacia abajo', 
                 'pdf_viewer_title': 'Visor de PDF'
             },
             'sp': { 
                 download: 'Descargar', 
                 preview: 'Vista previa de PDF', 
-                expand: 'Ampliar',
-                expand_image: 'Ampliar imagen',
-                expand_image_desc: 'Ampliar imagen y descripción',
-                'image and description': 'imagen y descripción',
-                'untitled': 'Sin título',
-                'image_dialog_label': 'Vista de imagen y descripción',
+                expand: 'Ampliar', 
+                expand_image: 'Ampliar imagen', 
+                expand_image_desc: 'Ampliar imagen y descripción', 
+                'image and description': 'imagen y descripción', 
+                untitled: 'Sin título',
+                'image_dialog_label': 'Vista de imagen y descripción', 
                 'full_desc_prefix': 'Descripción completa de la imagen:',
-                'close_dialog': 'Cerrar diálogo',
+                'close_dialog': 'Cerrar diálogo', 
                 'scroll_left': 'Desplazar a la izquierda',
-                'scroll_right': 'Desplazar a la derecha',
+                'scroll_right': 'Desplazar a la derecha', 
                 'scroll_up': 'Desplazar hacia arriba',
-                'scroll_down': 'Desplazar hacia abajo',
+                'scroll_down': 'Desplazar hacia abajo', 
                 'pdf_viewer_title': 'Visor de PDF'
             },
             'ru': { 
                 download: 'Скачать', 
                 preview: 'Предварительный просмотр PDF', 
-                expand: 'Развернуть',
-                expand_image: 'Развернуть изображение',
-                expand_image_desc: 'Развернуть изображение и описание',
-                'image and description': 'изображение и описание',
-                'untitled': 'Без названия',
-                'image_dialog_label': 'Просмотр изображения и описания',
+                expand: 'Развернуть', 
+                expand_image: 'Развернуть изображение', 
+                expand_image_desc: 'Развернуть изображение и описание', 
+                'image and description': 'изображение и описание', 
+                untitled: 'Без названия',
+                'image_dialog_label': 'Просмотр изображения и описания', 
                 'full_desc_prefix': 'Полное описание изображения:',
-                'close_dialog': 'Закрыть диалог',
+                'close_dialog': 'Закрыть диалог', 
                 'scroll_left': 'Прокрутить влево',
-                'scroll_right': 'Прокрутить вправо',
+                'scroll_right': 'Прокрутить вправо', 
                 'scroll_up': 'Прокрутить вверх',
-                'scroll_down': 'Прокрутить вниз',
+                'scroll_down': 'Прокрутить вниз', 
                 'pdf_viewer_title': 'Просмотрщик PDF'
             },
             'vi': { 
                 download: 'Tải xuống', 
                 preview: 'Xem trước PDF', 
-                expand: 'Mở rộng',
-                expand_image: 'Mở rộng hình ảnh',
-                expand_image_desc: 'Mở rộng hình ảnh và mô tả',
-                'image and description': 'hình ảnh và mô tả',
-                'untitled': 'Không có tiêu đề',
-                'image_dialog_label': 'Xem hình ảnh và mô tả',
+                expand: 'Mở rộng', 
+                expand_image: 'Mở rộng hình ảnh', 
+                expand_image_desc: 'Mở rộng hình ảnh và mô tả', 
+                'image and description': 'hình ảnh và mô tả', 
+                untitled: 'Không có tiêu đề',
+                'image_dialog_label': 'Xem hình ảnh và mô tả', 
                 'full_desc_prefix': 'Mô tả đầy đủ hình ảnh:',
-                'close_dialog': 'Đóng hộp thoại',
+                'close_dialog': 'Đóng hộp thoại', 
                 'scroll_left': 'Cuộn sang trái',
-                'scroll_right': 'Cuộn sang phải',
+                'scroll_right': 'Cuộn sang phải', 
                 'scroll_up': 'Cuộn lên',
-                'scroll_down': 'Cuộn xuống',
+                'scroll_down': 'Cuộn xuống', 
                 'pdf_viewer_title': 'Trình xem PDF'
             },
             'zh': { 
                 download: '下载', 
                 preview: '预览 PDF', 
-                expand: '放大',
-                expand_image: '放大图片',
-                expand_image_desc: '放大图片和描述',
-                'image and description': '图片和描述',
-                'untitled': '无标题',
-                'image_dialog_label': '图片查看与描述',
+                expand: '放大', 
+                expand_image: '放大图片', 
+                expand_image_desc: '放大图片和描述', 
+                'image and description': '图片和描述', 
+                untitled: '无标题',
+                'image_dialog_label': '图片查看与描述', 
                 'full_desc_prefix': '完整图片描述：',
-                'close_dialog': '关闭对话框',
+                'close_dialog': '关闭对话框', 
                 'scroll_left': '向左滚动',
-                'scroll_right': '向右滚动',
+                'scroll_right': '向右滚动', 
                 'scroll_up': '向上滚动',
-                'scroll_down': '向下滚动',
+                'scroll_down': '向下滚动', 
                 'pdf_viewer_title': 'PDF 查看器'
             },
             'ar': { 
                 download: 'تحميل', 
                 preview: 'معاينة PDF', 
-                expand: 'توسيع',
-                expand_image: 'توسيع الصورة',
-                expand_image_desc: 'توسيع الصورة والوصف',
-                'image and description': 'الصورة والوصف',
-                'untitled': 'بدون عنوان',
-                'image_dialog_label': 'عرض الصورة والوصف',
+                expand: 'توسيع', 
+                expand_image: 'توسيع الصورة', 
+                expand_image_desc: 'توسيع الصورة والوصف', 
+                'image and description': 'الصورة والوصف', 
+                untitled: 'بدون عنوان',
+                'image_dialog_label': 'عرض الصورة والوصف', 
                 'full_desc_prefix': 'وصف الصورة الكامل:',
-                'close_dialog': 'إغلاق الحوار',
+                'close_dialog': 'إغلاق الحوار', 
                 'scroll_left': 'تمرير لليسار',
-                'scroll_right': 'تمرير لليمين',
+                'scroll_right': 'تمرير لليمين', 
                 'scroll_up': 'تمرير للأعلى',
-                'scroll_down': 'تمرير للأسفل',
+                'scroll_down': 'تمرير للأسفل', 
                 'pdf_viewer_title': 'عارض PDF'
             },
             'ko': { 
                 download: '다운로드', 
                 preview: 'PDF 미리보기', 
-                expand: '확대',
-                expand_image: '이미지 확대',
-                expand_image_desc: '이미지 및 설명 확대',
-                'image and description': '이미지 및 설명',
-                'untitled': '제목 없음',
-                'image_dialog_label': '이미지 보기 및 설명',
+                expand: '확대', 
+                expand_image: '이미지 확대', 
+                expand_image_desc: '이미지 및 설명 확대', 
+                'image and description': '이미지 및 설명', 
+                untitled: '제목 없음',
+                'image_dialog_label': '이미지 보기 및 설명', 
                 'full_desc_prefix': '전체 이미지 설명:',
-                'close_dialog': '대화 상자 닫기',
+                'close_dialog': '대화 상자 닫기', 
                 'scroll_left': '왼쪽으로 스크롤',
-                'scroll_right': '오른쪽으로 스크롤',
+                'scroll_right': '오른쪽으로 스크롤', 
                 'scroll_up': '위로 스크롤',
-                'scroll_down': '아래로 스크롤',
+                'scroll_down': '아래로 스크롤', 
                 'pdf_viewer_title': 'PDF 뷰어'
             },
             'so': { 
                 download: 'Soo dejiso', 
                 preview: 'Hordhac PDF', 
-                expand: 'Balaadhi',
-                expand_image: 'Balaadhi sawirka',
-                expand_image_desc: 'Balaadhi sawirka iyo sharaxaadda',
-                'image and description': 'sawirka iyo sharaxaadda',
-                'untitled': 'Cinwaanka ma leh',
-                'image_dialog_label': 'Muuqaalka Sawirka iyo Sharaxaadda',
+                expand: 'Balaadhi', 
+                expand_image: 'Balaadhi sawirka', 
+                expand_image_desc: 'Balaadhi sawirka iyo sharaxaadda', 
+                'image and description': 'sawirka iyo sharaxaadda', 
+                untitled: 'Cinwaanka ma leh',
+                'image_dialog_label': 'Muuqaalka Sawirka iyo Sharaxaadda', 
                 'full_desc_prefix': 'Sharaxaadda Sawirka oo Dhameystiran:',
-                'close_dialog': 'Xir daaqadda',
+                'close_dialog': 'Xir daaqadda', 
                 'scroll_left': 'U wareeg bidix',
                 'scroll_right': 'U wareeg midig',
                 'scroll_up': 'U wareeg kor',
-                'scroll_down': 'U wareeg hoos',
+                'scroll_down': 'U wareeg hoos', 
                 'pdf_viewer_title': 'Daawadaha PDF'
             }
         };
 
         const defaults = {
-            download: 'Download',
-            preview: 'Preview PDF',
-            expand: 'Expand',
-            expand_image: 'Expand image',
-            expand_image_desc: 'Expand image and description',
-            'image and description': 'image and description',
-            'untitled': 'Untitled',
-            'image_dialog_label': 'Image View and Description',
+            download: 'Download', 
+            preview: 'Preview PDF', 
+            expand: 'Expand', 
+            expand_image: 'Expand image', 
+            expand_image_desc: 'Expand image and description', 
+            'image and description': 'image and description', 
+            untitled: 'Untitled',
+            'image_dialog_label': 'Image View and Description', 
             'full_desc_prefix': 'Full Image Description:',
-            'close_dialog': 'Close dialog',
+            'close_dialog': 'Close dialog', 
             'scroll_left': 'Scroll left',
-            'scroll_right': 'Scroll right',
+            'scroll_right': 'Scroll right', 
             'scroll_up': 'Scroll up',
-            'scroll_down': 'Scroll down',
+            'scroll_down': 'Scroll down', 
             'pdf_viewer_title': 'PDF Viewer'
         };
 
@@ -197,18 +236,16 @@ document.addEventListener('DOMContentLoaded', function() {
         return defaults[key] || '';
     }
 
+    /**
+     * Sends an AJAX request to track a PDF event.
+     */
     function trackPdfEvent(action, filename) {
         if (!settings.ajax_url || !settings.nonce) return;
-
         const formData = new URLSearchParams();
         formData.append('action', action);
         formData.append('filename', filename);
         formData.append('nonce', settings.nonce);
-
-        fetch(settings.ajax_url, {
-            method: 'POST',
-            body: formData
-        }).catch(error => console.error('Spinnaker Track Error:', error));
+        fetch(settings.ajax_url, { method: 'POST', body: formData }).catch(e => console.error('Spinnaker Track Error:', e));
     }
 
     function initLightboxes() {
@@ -216,40 +253,24 @@ document.addEventListener('DOMContentLoaded', function() {
             if (img.dataset.spinnakerProcessed) return;
             setupImage(img, i, img.className);
         });
-
         document.querySelectorAll("[class*='image-lightbox-trigger-container']").forEach((container, i) => {
             const img = container.querySelector('img');
-            if (img && !img.dataset.spinnakerProcessed) {
-                setupImage(img, `container-${i}`, container.className);
-            }
+            if (img && !img.dataset.spinnakerProcessed) setupImage(img, `container-${i}`, container.className);
         });
-
         document.querySelectorAll("a.pdf-lightbox-trigger, a[class*='pdf-lightbox-trigger-']").forEach((link, i) => {
             if (link.dataset.spinnakerProcessed) return;
             setupPdfLink(link, i, link.className);
         });
-
         document.querySelectorAll("[class*='pdf-lightbox-trigger-container']").forEach((container, i) => {
-            let link = container.querySelector('a[href$=".pdf"]');
-            if (!link) link = container.querySelector('a[download]');
-            if (!link) link = container.querySelector('a');
-
-            if (link && !link.dataset.spinnakerProcessed) {
-                setupPdfLink(link, `container-${i}`, container.className);
-            }
+            let link = container.querySelector('a[href$=".pdf"]') || container.querySelector('a[download]') || container.querySelector('a');
+            if (link && !link.dataset.spinnakerProcessed) setupPdfLink(link, `container-${i}`, container.className);
         });
     }
 
-    /**
-     * Helper function to set up a single image trigger.
-     */
     function setupImage(img, index, classString) {
         img.dataset.spinnakerProcessed = 'true';
-
         let figcaptionText = '';
-        
         const figure = img.closest('figure');
-        
         if (figure) {
             const figcaption = figure.querySelector('figcaption');
             if (figcaption) {
@@ -257,56 +278,38 @@ document.addEventListener('DOMContentLoaded', function() {
                 figcaption.style.display = 'none';
             }
         }
-
         const hasDescription = img.hasAttribute('data-description') || img.hasAttribute('title');
         const dialogId = `spinnaker-dialog-img-${index}`;
-
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'spinnaker-image-trigger';
-        
-        // --- CONSTRUCT THE ARIA LABEL ---
         const untitledText = getLocalizedText(classString, 'untitled');
         const altText = img.alt || untitledText;
-
-        let screenReaderText;
-        if (hasDescription) {
-            screenReaderText = `${getLocalizedText(classString, 'expand')} ${altText} ${getLocalizedText(classString, 'image and description')}`;
-        } else {
-            screenReaderText = `${getLocalizedText(classString, 'expand_image')} ${altText}`;
-        }
-            
+        let screenReaderText = hasDescription 
+            ? `${getLocalizedText(classString, 'expand')} ${altText} ${getLocalizedText(classString, 'image and description')}`
+            : `${getLocalizedText(classString, 'expand_image')} ${altText}`;
         button.setAttribute('aria-label', screenReaderText);
         button.setAttribute('data-dialog-id', dialogId);
-        
         img.style.height = 'var(--spinnaker-img-trigger-height, 200px)';
         img.style.width = 'auto';
         img.style.maxWidth = '100%';
         img.style.display = 'block';
-        
-        // --- DOM MANIPULATION (The Move) ---
         img.parentNode.insertBefore(button, img);
         button.appendChild(img);
-
-        // Visual Label Structure
         const visualLabel = document.createElement('span');
         visualLabel.className = 'spinnaker-image-trigger-label';
-        visualLabel.textContent = getLocalizedText(classString, 'expand') + ' '; 
-        
+        visualLabel.textContent = getLocalizedText(classString, 'expand') + ' ';
         if (hasDescription) {
             const srLabel = document.createElement('span');
             srLabel.className = "screen-reader-description";
             srLabel.textContent = getLocalizedText(classString, "image and description");
             visualLabel.appendChild(srLabel);
         }
-        
         button.appendChild(visualLabel);
 
-        // --- DIALOG CONSTRUCTION ---
         const dialog = document.createElement('dialog');
         dialog.id = dialogId;
         dialog.className = 'spinnaker-dialog-lightbox';
-        
         dialog.setAttribute('aria-label', getLocalizedText(classString, 'image_dialog_label')); 
 
         const tempImg = new window.Image();
@@ -317,18 +320,15 @@ document.addEventListener('DOMContentLoaded', function() {
             dialogImage.className = 'spinnaker-dialog-image';
             dialogImage.src = img.src;
             dialogImage.alt = img.alt;
-            
             const scrollbarWidth = getScrollbarWidth();
             const viewportWidth = window.innerWidth * 0.9;
             const viewportHeight = window.innerHeight * 0.9;
-            const adjustedViewportWidth = viewportWidth - scrollbarWidth;
-            const adjustedViewportHeight = viewportHeight - scrollbarWidth;
-            const viewportRatio = adjustedViewportWidth / adjustedViewportHeight;
+            const adjW = viewportWidth - scrollbarWidth;
+            const adjH = viewportHeight - scrollbarWidth;
+            const viewportRatio = adjW / adjH;
             const imageRatio = tempImg.naturalWidth / tempImg.naturalHeight;
-
-            dialogImage.style.height = imageRatio > viewportRatio ? `${adjustedViewportHeight}px` : 'auto';
-            dialogImage.style.width = imageRatio > viewportRatio ? 'auto' : `${adjustedViewportWidth}px`;
-
+            dialogImage.style.height = imageRatio > viewportRatio ? `${adjH}px` : 'auto';
+            dialogImage.style.width = imageRatio > viewportRatio ? 'auto' : `${adjW}px`;
             imageWrapper.appendChild(dialogImage);
             dialog.appendChild(imageWrapper);
         };
@@ -336,22 +336,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const srDesc = document.createElement('span');
         srDesc.className = 'screen-reader-description';
-
-        // Prepare Description Logic
         let descText = img.getAttribute('data-description') || img.alt || '';
         const titleText = img.getAttribute('title');
-        
         if (titleText && !img.getAttribute('data-description')) {
             descText = titleText;
             img.removeAttribute('title'); 
         }
-
-        const descPrefix = getLocalizedText(classString, 'full_desc_prefix');
-        srDesc.textContent = `${descPrefix} ${descText}`;
-        
+        srDesc.textContent = `${getLocalizedText(classString, 'full_desc_prefix')} ${descText}`;
         srDesc.setAttribute('tabindex', '-1');
         srDesc.style.outline = 'none';
-        
         dialog.appendChild(srDesc);
 
         const downloadBtn = document.createElement('a');
@@ -369,17 +362,14 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const dataCredit = img.getAttribute('data-credit') || '';
         const creditLink = img.getAttribute('data-credit-link');
-        
         if (figcaptionText || dataCredit) {
             const creditContainer = document.createElement('div');
             creditContainer.className = 'spinnaker-credit-container';
-            
             if (figcaptionText) {
                 const figElement = document.createElement('span');
                 figElement.className = 'spinnaker-figcaption';
                 figElement.textContent = figcaptionText;
                 creditContainer.appendChild(figElement);
-                
                 if (dataCredit) {
                     const separator = document.createElement('span');
                     separator.className = 'spinnaker-credit-separator';
@@ -387,147 +377,87 @@ document.addEventListener('DOMContentLoaded', function() {
                     creditContainer.appendChild(separator);
                 }
             }
-            
             if (dataCredit) {
-                let creditElement;
-                
+                let creditElement = creditLink ? document.createElement('a') : document.createElement('span');
                 if (creditLink) {
-                    creditElement = document.createElement('a');
                     let processedLink = creditLink.trim();
-                    if (!processedLink.match(/^https?:\/\//i)) {
-                        if (processedLink.startsWith('//')) {
-                            processedLink = 'https:' + processedLink;
-                        } else if (!processedLink.startsWith('/')) {
-                            processedLink = 'https://' + processedLink;
-                        }
-                    }
+                    if (!processedLink.match(/^https?:\/\//i)) processedLink = 'https://' + processedLink.replace(/^\/\//, '');
                     creditElement.href = processedLink;
-                } else {
-                    creditElement = document.createElement('span');
                 }
-                
                 creditElement.className = 'spinnaker-image-credit';
                 creditElement.textContent = dataCredit;
                 creditContainer.appendChild(creditElement);
             }
-            
             dialog.appendChild(creditContainer);
         }
-        
         document.body.appendChild(dialog);
     }
 
     function setupPdfLink(link, index, classString) {
         link.dataset.spinnakerProcessed = 'true';
-
         const labelSpan = document.createElement('span');
         labelSpan.className = 'spinnaker-pdf-trigger-label';
         labelSpan.textContent = '\u00A0[' + getLocalizedText(classString, 'preview') + ']';
         link.appendChild(labelSpan);
-
         const dialogId = `spinnaker-dialog-pdf-${index}`;
         link.setAttribute('data-dialog-id', dialogId);
         const dialog = document.createElement('dialog');
         dialog.id = dialogId;
         dialog.className = 'spinnaker-dialog-lightbox';
-        
         const downloadBtn = document.createElement('a');
         downloadBtn.className = 'spinnaker-download-button';
         downloadBtn.textContent = getLocalizedText(classString, 'download');
         downloadBtn.href = link.getAttribute('href');
         downloadBtn.setAttribute('download', '');
         dialog.appendChild(downloadBtn);
-
         const closeBtn = document.createElement('button');
         closeBtn.className = 'spinnaker-close-button';
         closeBtn.innerHTML = '&times;';
         closeBtn.setAttribute('aria-label', getLocalizedText(classString, 'close_dialog'));
         dialog.appendChild(closeBtn);
-
         document.body.appendChild(dialog);
     }
 
     function setupImageControls(dialog, imageWrapper, originalImg, classString) {
         requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                const position = originalImg.getAttribute('data-position') || 'center';
-                
-                if (position === 'right') imageWrapper.scrollLeft = imageWrapper.scrollWidth;
-                else if (position === 'left') imageWrapper.scrollLeft = 0;
-                else if (position === 'bottom') imageWrapper.scrollTop = imageWrapper.scrollHeight;
-                else if (position === 'top') imageWrapper.scrollTop = 0;
-                else if (position === 'center') {
-                    imageWrapper.scrollLeft = (imageWrapper.scrollWidth - imageWrapper.clientWidth) / 2;
-                    imageWrapper.scrollTop = (imageWrapper.scrollHeight - imageWrapper.clientHeight) / 2;
-                }
-
-                const hasHorizontalScroll = imageWrapper.scrollWidth > imageWrapper.clientWidth + 1;
-                const hasVerticalScroll = imageWrapper.scrollHeight > imageWrapper.clientHeight + 1;
-
-                if (hasHorizontalScroll) {
-                    const scrollLeftBtn = document.createElement('button');
-                    scrollLeftBtn.className = 'spinnaker-scroll-button left';
-                    scrollLeftBtn.innerHTML = '&lt;';
-                    scrollLeftBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_left'));
-                    scrollLeftBtn.addEventListener('click', () => { 
-                        imageWrapper.scrollBy({ left: -200, behavior: 'smooth' }); 
-                    });
-                    dialog.appendChild(scrollLeftBtn);
-
-                    const scrollRightBtn = document.createElement('button');
-                    scrollRightBtn.className = 'spinnaker-scroll-button right';
-                    scrollRightBtn.innerHTML = '&gt;';
-                    scrollRightBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_right'));
-                    scrollRightBtn.addEventListener('click', () => { 
-                        imageWrapper.scrollBy({ left: 200, behavior: 'smooth' });
-                    });
-                    dialog.appendChild(scrollRightBtn);
-                }
-
-                if (hasVerticalScroll) {
-                    const scrollTopBtn = document.createElement('button');
-                    scrollTopBtn.className = 'spinnaker-scroll-button up';
-                    scrollTopBtn.innerHTML = '&gt;';
-                    scrollTopBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_up'));
-                    scrollTopBtn.addEventListener('click', () => { 
-                        imageWrapper.scrollBy({ top: -200, behavior: 'smooth' });
-                    });
-                    dialog.appendChild(scrollTopBtn);
-
-                    const scrollBottomBtn = document.createElement('button');
-                    scrollBottomBtn.className = 'spinnaker-scroll-button down';
-                    scrollBottomBtn.innerHTML = '&gt;';
-                    scrollBottomBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_down'));
-                    scrollBottomBtn.addEventListener('click', () => { 
-                        imageWrapper.scrollBy({ top: 200, behavior: 'smooth' });
-                    });
-                    dialog.appendChild(scrollBottomBtn);
-                }
-            });
+            const position = originalImg.getAttribute('data-position') || 'center';
+            if (position === 'right') imageWrapper.scrollLeft = imageWrapper.scrollWidth;
+            else if (position === 'left') imageWrapper.scrollLeft = 0;
+            else if (position === 'center') {
+                imageWrapper.scrollLeft = (imageWrapper.scrollWidth - imageWrapper.clientWidth) / 2;
+                imageWrapper.scrollTop = (imageWrapper.scrollHeight - imageWrapper.clientHeight) / 2;
+            }
+            if (imageWrapper.scrollWidth > imageWrapper.clientWidth + 1) {
+                const scrollLeftBtn = document.createElement('button');
+                scrollLeftBtn.className = 'spinnaker-scroll-button left';
+                scrollLeftBtn.innerHTML = '<';
+                scrollLeftBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_left'));
+                scrollLeftBtn.addEventListener('click', () => imageWrapper.scrollBy({ left: -200, behavior: 'smooth' }));
+                dialog.appendChild(scrollLeftBtn);
+                const scrollRightBtn = document.createElement('button');
+                scrollRightBtn.className = 'spinnaker-scroll-button right';
+                scrollRightBtn.innerHTML = '>';
+                scrollRightBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_right'));
+                scrollRightBtn.addEventListener('click', () => imageWrapper.scrollBy({ left: 200, behavior: 'smooth' }));
+                dialog.appendChild(scrollRightBtn);
+            }
         });
     }
 
     function addEventListeners() {
         document.querySelectorAll('.spinnaker-image-trigger').forEach(button => {
-            const originalImg = button.querySelector("img");
-            
             button.addEventListener('click', () => {
                 const dialog = document.getElementById(button.dataset.dialogId);
                 if (dialog) {
                     lastFocusedElement = button;
+                    toggleBackgroundScrolling(true);
                     dialog.showModal();
-                    
                     const imageWrapper = dialog.querySelector('.spinnaker-image-wrapper');
-                    if (imageWrapper && originalImg) {
-                        setupImageControls(dialog, imageWrapper, originalImg, originalImg.className);
-                    }
-                    
+                    const originalImg = button.querySelector("img");
+                    if (imageWrapper && originalImg) setupImageControls(dialog, imageWrapper, originalImg, originalImg.className);
                     const descSpan = dialog.querySelector('.screen-reader-description');
-                    if (descSpan) {
-                        descSpan.focus();
-                    } else {
-                        dialog.querySelector('.spinnaker-download-button').focus();
-                    }
+                    if (descSpan) descSpan.focus();
+                    else dialog.querySelector('.spinnaker-download-button').focus();
                 }
             });
         });
@@ -537,11 +467,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 event.preventDefault();
                 const dialog = document.getElementById(link.dataset.dialogId);
                 if (dialog) {
+                    lastFocusedElement = link;
                     const pdfUrl = link.getAttribute('href');
                     const pdfFileName = pdfUrl.substring(pdfUrl.lastIndexOf('/') + 1);
-
                     trackPdfEvent('spinnaker_track_pdf_view', pdfFileName);
-
                     if (!dialog.querySelector('iframe')) {
                         const iframe = document.createElement('iframe');
                         iframe.className = 'spinnaker-pdf-viewer';
@@ -549,36 +478,26 @@ document.addEventListener('DOMContentLoaded', function() {
                         iframe.title = getLocalizedText(link.className, 'pdf_viewer_title'); 
                         dialog.appendChild(iframe);
                     }
-                    lastFocusedElement = link;
+                    toggleBackgroundScrolling(true);
                     dialog.showModal();
-                    
-                    const downloadBtn = dialog.querySelector('.spinnaker-download-button');
-                    downloadBtn.focus();
-                    
-                    downloadBtn.addEventListener('click', function trackDownload() {
-                        trackPdfEvent('spinnaker_track_pdf_download', pdfFileName);
-                        downloadBtn.removeEventListener('click', trackDownload);
-                    }, { once: true });
+                    dialog.querySelector('.spinnaker-download-button').focus();
                 }
             });
         });
 
         document.querySelectorAll('.spinnaker-dialog-lightbox').forEach(dialog => {
             dialog.querySelector('.spinnaker-close-button').addEventListener('click', () => dialog.close());
-            
-            dialog.addEventListener('click', (event) => {
-                if (event.target === dialog) dialog.close();
-            });
-
+            dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
             dialog.addEventListener('close', () => {
                 const iframe = dialog.querySelector('iframe');
                 if (iframe) iframe.remove();
-                
                 dialog.querySelectorAll('.spinnaker-scroll-button').forEach(btn => btn.remove());
-
+                toggleBackgroundScrolling(false);
                 if (lastFocusedElement) {
-                    lastFocusedElement.focus();
-                    lastFocusedElement.scrollIntoView({ behavior: 'instant', block: 'center' });
+                    requestAnimationFrame(() => {
+                        lastFocusedElement.focus({ preventScroll: true });
+                        lastFocusedElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
                 }
             });
         });

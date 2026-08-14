@@ -2,9 +2,9 @@
 Contributors: seamonsterdeneb
 Tags: lightbox, pdf, image, accessible, popup
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,3 +125,10 @@ Yes. Accessibility is a core feature. Spinnaker uses a native HTML `<dialog>` el
 * Adds scroll arrows and initial positioning for oversized images.
 * Adds support for page builder containers.
 * Adds localization for UI text.
+
+= 1.2 =
+* Added: Mobile- and iOS-friendly background scroll locking when dialog lightboxes are open[cite: 4, 5].
+* Improved: Accessibility focus restoration now smoothly returns focus to trigger elements upon dialog close[cite: 4, 5].
+* Improved: Updated 4-directional image panning controls with upright directional arrow indicators (▲ / ▼)[cite: 5].
+* Fixed: Removed CSS transforms on vertical scroll buttons to prevent arrow rotation misalignment[cite: 6].
+* Maintenance: Updated minified production assets and repository build setup.
