@@ -1,5 +1,5 @@
 /**
- * Spinnaker Dialog Lightboxes JS v1.2
+ * Spinnaker Dialog Lightboxes JS v1.2.5
  * Handles all frontend interactions for both image and PDF lightboxes.
  * Includes full accessibility (a11y), internationalization (i18n), and smart description detection.
  */
@@ -394,14 +394,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
             if (dataCredit) {
-                let creditElement = creditLink ? document.createElement('a') : document.createElement('span');
-                if (creditLink) {
+                const hasLinks = /<a\s/i.test(dataCredit);
+                const useAnchor = creditLink && !hasLinks;
+                let creditElement = useAnchor ? document.createElement('a') : document.createElement('span');
+                if (useAnchor) {
                     let processedLink = creditLink.trim();
                     if (!processedLink.match(/^https?:\/\//i)) processedLink = 'https://' + processedLink.replace(/^\/\//, '');
                     creditElement.href = processedLink;
                 }
                 creditElement.className = 'spinnaker-image-credit';
-                creditElement.textContent = dataCredit;
+                creditElement.innerHTML = dataCredit;
                 creditContainer.appendChild(creditElement);
             }
             dialog.appendChild(creditContainer);
