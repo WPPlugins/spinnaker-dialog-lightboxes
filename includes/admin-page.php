@@ -47,8 +47,21 @@ function spinnaker_render_settings_page() {
 
     // Handle Image settings submission
     if ( isset( $_POST['spinnaker_image_settings_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['spinnaker_image_settings_nonce'] ) ), 'spinnaker_save_image_settings' ) ) {
-        $height = isset( $_POST['spinnaker_img_trigger_height'] ) ? absint( $_POST['spinnaker_img_trigger_height'] ) : 200;
-        if ( $height > 0 ) {
+        if ( isset( $_POST['spinnaker_img_trigger_height'] ) ) {
+            $input = sanitize_text_field( wp_unslash( $_POST['spinnaker_img_trigger_height'] ) );
+            $clean_val = strtolower( trim( $input ) );
+
+            // Validate: accept 'auto', a positive integer, or a valid CSS measurement (e.g. 200px, 15rem, 50vh)
+            if ( $clean_val === 'auto' ) {
+                $height = 'auto';
+            } elseif ( is_numeric( $clean_val ) && (int) $clean_val > 0 ) {
+                $height = absint( $clean_val );
+            } elseif ( preg_match( '/^(\d+)(px|vh|rem|em|%)?$/', $clean_val ) ) {
+                $height = $clean_val;
+            } else {
+                $height = 200; // Safe fallback
+            }
+
             update_option( 'spinnaker_img_trigger_height', $height );
             echo '<div class="updated"><p>' . esc_html__( 'Image settings saved.', 'spinnaker-dialog-lightboxes' ) . '</p></div>';
         }
@@ -62,7 +75,6 @@ function spinnaker_render_settings_page() {
 
         <nav class="nav-tab-wrapper">
             <a href="?page=spinnaker-settings&tab=usage" class="nav-tab <?php echo ( $active_tab === 'usage' ) ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Usage', 'spinnaker-dialog-lightboxes' ); ?></a>
-            <a href="?page=spinnaker-settings&tab=image_settings" class="nav-tab <?php echo ( $active_tab === 'image_settings' ) ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Image Settings', 'spinnaker-dialog-lightboxes' ); ?></a>
             <a href="?page=spinnaker-settings&tab=pdf_stats" class="nav-tab <?php echo ( $active_tab === 'pdf_stats' ) ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'PDF Stats', 'spinnaker-dialog-lightboxes' ); ?></a>
         </nav>
 
@@ -70,10 +82,6 @@ function spinnaker_render_settings_page() {
             <?php
             
             switch ( $active_tab ) {
-                case 'image_settings':
-                    $img_trigger_height = get_option( 'spinnaker_img_trigger_height', '200' );
-                    include( SPINNAKER_PLUGIN_PATH . 'includes/admin-tabs/image-settings.php' );
-                    break;
                 case 'pdf_stats':
                     $stats = get_option( 'spinnaker_download_stats', array() );
                     include( SPINNAKER_PLUGIN_PATH . 'includes/admin-tabs/pdf-stats.php' );

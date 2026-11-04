@@ -1,33 +1,13 @@
 <?php
 /**
- * Enqueue scripts and styles for the Spinnaker Dialog Lightbox.
- */
-
-// Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
-
-/**
  * Enqueues the plugin's scripts and stylesheets.
  */
 function spinnaker_enqueue_scripts() {
-    $css_path = SPINNAKER_PLUGIN_PATH . 'assets/css/spinnaker.css';
-    $js_path  = SPINNAKER_PLUGIN_PATH . 'assets/js/spinnaker.js';
-
-    $css_min_path = SPINNAKER_PLUGIN_PATH . 'assets/css/spinnaker.min.css';
-    $js_min_path  = SPINNAKER_PLUGIN_PATH . 'assets/js/spinnaker.min.js';
-
-    // Use non-minified versions if SCRIPT_DEBUG is true.
-    if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-        $css_file    = 'assets/css/spinnaker.css';
-        $css_version = file_exists( $css_path ) ? filemtime( $css_path ) : SPINNAKER_VERSION;
-        $js_file     = 'assets/js/spinnaker.js';
-        $js_version  = file_exists( $js_path ) ? filemtime( $js_path ) : SPINNAKER_VERSION;
-    } else {
-        $css_file    = 'assets/css/spinnaker.min.css';
-        $css_version = file_exists( $css_min_path ) ? filemtime( $css_min_path ) : SPINNAKER_VERSION;
-        $js_file     = 'assets/js/spinnaker.min.js';
-        $js_version  = file_exists( $js_min_path ) ? filemtime( $js_min_path ) : SPINNAKER_VERSION;
-    }
+    $css_file    = 'assets/css/spinnaker.css';
+    $css_version = file_exists( SPINNAKER_PLUGIN_PATH . $css_file ) ? filemtime( SPINNAKER_PLUGIN_PATH . $css_file ) : SPINNAKER_VERSION;
+    
+    $js_file     = 'assets/js/spinnaker.js';
+    $js_version  = file_exists( SPINNAKER_PLUGIN_PATH . $js_file ) ? filemtime( SPINNAKER_PLUGIN_PATH . $js_file ) : SPINNAKER_VERSION;
 
     // Enqueue the stylesheet
     wp_enqueue_style(
@@ -68,17 +48,8 @@ function spinnaker_enqueue_admin_scripts( $hook ) {
         return;
     }
 
-    $js_path = SPINNAKER_PLUGIN_PATH . 'assets/js/spinnaker-admin.js';
-    $js_min_path = SPINNAKER_PLUGIN_PATH . 'assets/js/spinnaker-admin.min.js';
-
-    // Use non-minified version if SCRIPT_DEBUG is true
-    if ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) {
-        $js_file    = 'assets/js/spinnaker-admin.js';
-        $js_version = file_exists( $js_path ) ? filemtime( $js_path ) : SPINNAKER_VERSION;
-    } else {
-        $js_file    = 'assets/js/spinnaker-admin.min.js';
-        $js_version = file_exists( $js_min_path ) ? filemtime( $js_min_path ) : SPINNAKER_VERSION;
-    }
+    $js_file    = 'assets/js/spinnaker-admin.js';
+    $js_version = file_exists( SPINNAKER_PLUGIN_PATH . $js_file ) ? filemtime( SPINNAKER_PLUGIN_PATH . $js_file ) : SPINNAKER_VERSION;
 
     wp_enqueue_script(
         'spinnaker-admin-script',

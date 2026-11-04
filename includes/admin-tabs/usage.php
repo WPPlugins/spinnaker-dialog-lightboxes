@@ -36,19 +36,26 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     echo wp_kses_post( sprintf( $spinnaker_usage_text_3, '<code>image-lightbox-trigger-container</code>' ) );
     ?>
 </p>
+<div class="spinnaker-settings-section" style="background: #f0f6fc; border-left: 4px solid #72aee6; padding: 12px 16px; margin: 20px 0;">
+    <h4 style="margin: 0 0 8px 0;"><?php esc_html_e( '💡 Pro-Tip: Packing the Sail', 'spinnaker-dialog-lightboxes' ); ?></h4>
+    <p style="margin: 0; line-height: 1.5;">
+        <?php esc_html_e( 'To keep your post layouts clean and economize page space, we recommend inserting images at a smaller size (like "Thumbnail" or "Medium") in your editor. Spinnaker will keep your thumbnail compact on the page, but will automatically fetch and unfurl the full-resolution original inside the lightbox when activated by visitors!', 'spinnaker-dialog-lightboxes' ); ?>
+    </p>
+</div>
 
 <h4><?php esc_html_e( 'Accessibility & Descriptions:', 'spinnaker-dialog-lightboxes' ); ?></h4>
 <p><?php esc_html_e( 'Spinnaker automatically detects if you have added an image description or title. If one is found, the button label changes from "Expand" to "Expand image and description" to alert screen reader users that more information is available inside.', 'spinnaker-dialog-lightboxes' ); ?></p>
 <ul>
     <li><strong><?php esc_html_e( 'Standard Usage (Title & Alt text):', 'spinnaker-dialog-lightboxes' ); ?></strong> 
         <?php
-        $spinnaker_usage_text_5 = esc_html__('For standard descriptions, use the image\'s standard "Title" attribute or "Alt text". The plugin will automatically use this text as the full description inside the dialog.', 'spinnaker-dialog-lightboxes');
+        $spinnaker_usage_text_5 = esc_html__('For extended descriptions for optional screen reader consumption, use the image\'s standard "Title" attribute in addition to a more limited "Alt text". The plugin will automatically use this text as the full description inside the dialog.', 'spinnaker-dialog-lightboxes');
         echo wp_kses_post( $spinnaker_usage_text_5 ); ?>
     </li>
     <li><strong><?php esc_html_e( 'Important Note on Captions:', 'spinnaker-dialog-lightboxes' ); ?></strong> 
         <?php
         $spinnaker_usage_caption_note = esc_html__('Captions attached to your images will be automatically extracted and moved inside the lightbox as a visible credit note. Please note that this process hides the caption from the main page flow.', 'spinnaker-dialog-lightboxes');
-        echo wp_kses_post( '<em>' . $spinnaker_usage_caption_note . '</em>' ); ?>
+        $spinnaker_usage_caption_tip = esc_html__('💡 Pro-tip: You can include HTML links or formatting in your standard image caption to easily credit photo authors without needing custom code!', 'spinnaker-dialog-lightboxes');
+        echo wp_kses_post( '<em>' . $spinnaker_usage_caption_note . '</em><br><br>' . $spinnaker_usage_caption_tip ); ?>
     </li>
 </ul>
 
@@ -112,7 +119,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 <h4><?php esc_html_e( 'Example HTML:', 'spinnaker-dialog-lightboxes' ); ?></h4>
 <pre><code><?php
-$spinnaker_image_example = '<img class="image-lightbox-trigger" src="map.jpg" alt="Map of the park" title="The map shows three main trails...">' . "\n\n" . '<img class="image-lightbox-trigger-es" src="photo.jpg" alt="Landscape" ' . "\n" . '    data-credit="Foto por Jane Doe" ' . "\n" . '    data-credit-link="https://example.com">';
+$spinnaker_image_example = '<img class="image-lightbox-trigger" src="map.jpg" alt="Map of the park" title="A map of a park shows three main trails...">' . "\n\n" . 
+'<img class="image-lightbox-trigger-es" src="photo.jpg" alt="Mapa de un parque" ' . "\n" . 
+'    data-credit="Foto por Jane Doe" ' . "\n" . 
+'    data-credit-link="https://example.com">';
 echo esc_html( $spinnaker_image_example );
 ?></code></pre>
 

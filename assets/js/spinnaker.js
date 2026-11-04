@@ -1,5 +1,5 @@
 /**
- * Spinnaker Dialog Lightboxes JS v1.2.5
+ * Spinnaker Dialog Lightboxes JS v1.3
  * Handles all frontend interactions for both image and PDF lightboxes.
  * Includes full accessibility (a11y), internationalization (i18n), and smart description detection.
  */
@@ -91,7 +91,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'Desplazar a la derecha',
                 'scroll_up': 'Desplazar hacia arriba',
                 'scroll_down': 'Desplazar hacia abajo',
-                'pdf_viewer_title': 'Visor de PDF'
+                'loading_high_res': 'Cargando imagen de alta resolución…',
+                'pdf_viewer_title': 'Visor de PDF',
+                'pdf_mobile_notice': 'Para ver este PDF, haga clic en el botón de abajo para abrirlo en el visor nativo de su dispositivo.',
+                'opens_new_tab': 'se abre en una nueva pestaña',
+                'open_pdf': 'Abrir PDF'
             },
             'sp': {
                 download: 'Descargar',
@@ -108,7 +112,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'Desplazar a la derecha',
                 'scroll_up': 'Desplazar hacia arriba',
                 'scroll_down': 'Desplazar hacia abajo',
-                'pdf_viewer_title': 'Visor de PDF'
+                'loading_high_res': 'Cargando imagen de alta resolución…',
+                'pdf_viewer_title': 'Visor de PDF',
+                'pdf_mobile_notice': 'Para ver este PDF, haga clic en el botón de abajo para abrirlo en el visor nativo de su dispositivo.',
+                'opens_new_tab': 'se abre en una nueva pestaña',
+                'open_pdf': 'Abrir PDF'
             },
             'ru': {
                 download: 'Скачать',
@@ -125,7 +133,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'Прокрутить вправо',
                 'scroll_up': 'Прокрутить вверх',
                 'scroll_down': 'Прокрутить вниз',
-                'pdf_viewer_title': 'Просмотрщик PDF'
+                'loading_high_res': 'Загрузка изображения высокого качества…',
+                'pdf_viewer_title': 'Просмотрщик PDF',
+                'pdf_mobile_notice': 'Чтобы просмотреть этот PDF-файл, нажмите кнопку ниже, чтобы открыть его в средстве просмотра вашего устройства.',
+                'opens_new_tab': 'открывается в новой вкладке',
+                'open_pdf': 'Открыть PDF'
             },
             'vi': {
                 download: 'Tải xuống',
@@ -142,7 +154,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'Cuộn sang phải',
                 'scroll_up': 'Cuộn lên',
                 'scroll_down': 'Cuộn xuống',
-                'pdf_viewer_title': 'Trình xem PDF'
+                'loading_high_res': 'Đang tải hình ảnh độ phân giải cao…',
+                'pdf_viewer_title': 'Trình xem PDF',
+                'pdf_mobile_notice': 'Để xem tệp PDF này, vui lòng nhấp vào nút bên dưới để mở trong trình xem trên thiết bị của bạn.',
+                'opens_new_tab': 'mở trong tab mới',
+                'open_pdf': 'Mở PDF'
             },
             'zh': {
                 download: '下载',
@@ -159,7 +175,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': '向右滚动',
                 'scroll_up': '向上滚动',
                 'scroll_down': '向下滚动',
-                'pdf_viewer_title': 'PDF 查看器'
+                'loading_high_res': '正在加载高分辨率图片…',
+                'pdf_viewer_title': 'PDF 查看器',
+                'pdf_mobile_notice': '若要查看此 PDF，请点击下方按钮在设备的默认阅读器中打开。',
+                'opens_new_tab': '在新标签页中打开',
+                'open_pdf': '打开 PDF'
             },
             'ar': {
                 download: 'تحميل',
@@ -176,7 +196,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'تمرير لليمين',
                 'scroll_up': 'تمرير للأعلى',
                 'scroll_down': 'تمرير للأسفل',
-                'pdf_viewer_title': 'عارض PDF'
+                'loading_high_res': 'جارٍ تحميل الصورة عالية الدقة…',
+                'pdf_viewer_title': 'عارض PDF',
+                'pdf_mobile_notice': 'لعرض ملف PDF هذا، يُرجى النقر على الزر أدناه لفتحه في العارض المدمج بجهازك.',
+                'opens_new_tab': 'يفتح في علامة تبويب جديدة',
+                'open_pdf': 'فتح PDF'
             },
             'ko': {
                 download: '다운로드',
@@ -193,7 +217,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': '오른쪽으로 스크롤',
                 'scroll_up': '위로 스크롤',
                 'scroll_down': '아래로 스크롤',
-                'pdf_viewer_title': 'PDF 뷰어'
+                'loading_high_res': '고해상도 이미지 로딩 중…',
+                'pdf_viewer_title': 'PDF 뷰어',
+                'pdf_mobile_notice': '이 PDF를 보려면 아래 버튼을 클릭하여 기기의 기본 뷰어에서 여세요.',
+                'opens_new_tab': '새 탭에서 열림',
+                'open_pdf': 'PDF 열기'
             },
             'so': {
                 download: 'Soo dejiso',
@@ -210,7 +238,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'scroll_right': 'U wareeg midig',
                 'scroll_up': 'U wareeg kor',
                 'scroll_down': 'U wareeg hoos',
-                'pdf_viewer_title': 'Daawadaha PDF'
+                'loading_high_res': 'Sawirka tayada sare leh ayaa la soo dejinayaa…',
+                'pdf_viewer_title': 'Daawadaha PDF',
+                'pdf_mobile_notice': 'Si aad u aragto PDF-kan, fadlan guji badhanka hoose si aad ugu furto daawadaha qalabkaaga.',
+                'opens_new_tab': 'waxay ku furmaysaa tab cusub',
+                'open_pdf': 'Fur PDF'
             }
         };
 
@@ -229,7 +261,11 @@ document.addEventListener('DOMContentLoaded', function() {
             'scroll_right': 'Scroll right',
             'scroll_up': 'Scroll up',
             'scroll_down': 'Scroll down',
-            'pdf_viewer_title': 'PDF Viewer'
+            'loading_high_res': 'Loading high-resolution image…',
+            'pdf_viewer_title': 'PDF Viewer',
+            'pdf_mobile_notice': 'To view this PDF, please click the button below to open it in your device\'s native viewer.',
+            'opens_new_tab': 'opens in a new tab',
+            'open_pdf': 'Open PDF'
         };
 
         if (langCode && translations[langCode] && translations[langCode][key]) {
@@ -277,12 +313,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function setupImage(img, index, classString) {
         img.dataset.spinnakerProcessed = 'true';
-        let figcaptionText = '';
+        let figcaptionElement = null;
         const figure = img.closest('figure');
         if (figure) {
             const figcaption = figure.querySelector('figcaption');
-            if (figcaption) {
-                figcaptionText = figcaption.textContent.trim();
+            if (figcaption && figcaption.textContent.trim().length > 0) {
+                figcaptionElement = figcaption;
                 figcaption.style.display = 'none';
             }
         }
@@ -301,9 +337,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         button.setAttribute('aria-label', screenReaderText);
         button.setAttribute('data-dialog-id', dialogId);
-        img.style.height = 'var(--spinnaker-img-trigger-height, 200px)';
-        img.style.width = 'auto';
+
+        // Ensure image fits comfortably inside the trigger button without overriding editor dimensions
         img.style.maxWidth = '100%';
+        img.style.height = 'auto';
         img.style.display = 'block';
 
         img.parentNode.insertBefore(button, img);
@@ -325,29 +362,82 @@ document.addEventListener('DOMContentLoaded', function() {
         dialog.className = 'spinnaker-dialog-lightbox';
         dialog.setAttribute('aria-label', getLocalizedText(classString, 'image_dialog_label'));
 
-        const tempImg = new window.Image();
-        tempImg.onload = function() {
-            const imageWrapper = document.createElement('div');
-            imageWrapper.className = 'spinnaker-image-wrapper';
-            const dialogImage = document.createElement('img');
-            dialogImage.className = 'spinnaker-dialog-image';
-            dialogImage.src = img.src;
-            dialogImage.alt = img.alt;
+        // Strip WordPress dimension suffix (e.g., -150x150)
+        const fullSizeUrl = img.src.replace(/-\d+x\d+(?=\.[a-zA-Z0-9]{3,4}(?:$|\?))/i, '');
+        const hasHighRes = fullSizeUrl !== img.src;
+
+        // Build dialog DOM immediately with the current thumbnail (instant open, 0ms blank wait)
+        const imageWrapper = document.createElement('div');
+        imageWrapper.className = 'spinnaker-image-wrapper';
+        const dialogImage = document.createElement('img');
+        dialogImage.className = 'spinnaker-dialog-image';
+        dialogImage.src = img.src;
+        dialogImage.alt = img.alt;
+        imageWrapper.appendChild(dialogImage);
+        dialog.appendChild(imageWrapper);
+
+        // Loading badge overlay
+        const loadingBadge = document.createElement('div');
+        loadingBadge.className = 'spinnaker-loading-badge';
+        loadingBadge.setAttribute('aria-live', 'polite');
+        loadingBadge.textContent = getLocalizedText(classString, 'loading_high_res');
+        dialog.appendChild(loadingBadge);
+
+        // Helper to adjust dialog image fit
+        function fitDialogImage(naturalW, naturalH) {
             const scrollbarWidth = getScrollbarWidth();
-            const viewportWidth = window.innerWidth * 0.9;
-            const viewportHeight = window.innerHeight * 0.9;
-            const adjW = viewportWidth - scrollbarWidth;
-            const adjH = viewportHeight - scrollbarWidth;
+            const adjW = (window.innerWidth * 0.9) - scrollbarWidth;
+            const adjH = (window.innerHeight * 0.9) - scrollbarWidth;
             const viewportRatio = adjW / adjH;
-            const imageRatio = tempImg.naturalWidth / tempImg.naturalHeight;
+            const imageRatio = naturalW / naturalH;
 
             dialogImage.style.height = imageRatio > viewportRatio ? `${adjH}px` : 'auto';
             dialogImage.style.width = imageRatio > viewportRatio ? 'auto' : `${adjW}px`;
+        }
 
-            imageWrapper.appendChild(dialogImage);
-            dialog.appendChild(imageWrapper);
-        };
-        tempImg.src = img.src;
+        // Initialize sizing based on existing thumbnail
+        if (img.naturalWidth && img.naturalHeight) {
+            fitDialogImage(img.naturalWidth, img.naturalHeight);
+        }
+
+        // Just-in-time prefetch handling
+        let prefetchStarted = false;
+        let highResReady = false;
+        let highResImg = null;
+
+        function startPrefetch() {
+            if (prefetchStarted || !hasHighRes) return;
+            prefetchStarted = true;
+
+            highResImg = new window.Image();
+            highResImg.onload = function() {
+                highResReady = true;
+                // Swap in the crisp image
+                dialogImage.src = fullSizeUrl;
+                dialogImage.classList.remove('spinnaker-is-loading');
+                loadingBadge.style.display = 'none';
+                fitDialogImage(highResImg.naturalWidth, highResImg.naturalHeight);
+            };
+            highResImg.onerror = function() {
+                // If high-res fails to load, gracefully retain the thumbnail
+                dialogImage.classList.remove('spinnaker-is-loading');
+                loadingBadge.style.display = 'none';
+            };
+            highResImg.src = fullSizeUrl;
+        }
+
+        // Start prefetch only when user interacts with the trigger
+        button.addEventListener('pointerenter', startPrefetch, { once: true });
+        button.addEventListener('focus', startPrefetch, { once: true });
+
+        // When dialog opens, check if high-res is still loading
+        button.addEventListener('click', function() {
+            startPrefetch(); // Fallback for direct clicks without prior hover/focus (e.g. mobile tap)
+            if (hasHighRes && !highResReady) {
+                dialogImage.classList.add('spinnaker-is-loading');
+                loadingBadge.style.display = 'block';
+            }
+        });
 
         const srDesc = document.createElement('span');
         srDesc.className = 'screen-reader-description';
@@ -378,13 +468,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const dataCredit = img.getAttribute('data-credit') || '';
         const creditLink = img.getAttribute('data-credit-link');
-        if (figcaptionText || dataCredit) {
+        if (figcaptionElement || dataCredit) {
             const creditContainer = document.createElement('div');
             creditContainer.className = 'spinnaker-credit-container';
-            if (figcaptionText) {
+            if (figcaptionElement) {
                 const figElement = document.createElement('span');
                 figElement.className = 'spinnaker-figcaption';
-                figElement.textContent = figcaptionText;
+                
+                // Safely clone all child nodes (preserving <a>, <em>, etc. without innerHTML)
+                Array.from(figcaptionElement.childNodes).forEach(node => {
+                    figElement.appendChild(node.cloneNode(true));
+                });
+
+                // Ensure all links open in a new tab and inform the user
+                figElement.querySelectorAll('a').forEach(a => {
+                    a.setAttribute('target', '_blank');
+                    a.setAttribute('rel', 'noopener noreferrer');
+
+                    const notice = document.createElement('span');
+                    notice.className = 'spinnaker-new-tab-notice';
+                    notice.textContent = ` (${getLocalizedText(classString, 'opens_new_tab')})`;
+                    a.appendChild(notice);
+                });
+
                 creditContainer.appendChild(figElement);
                 if (dataCredit) {
                     const separator = document.createElement('span');
@@ -413,28 +519,60 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function setupPdfLink(link, index, classString) {
         link.dataset.spinnakerProcessed = 'true';
+        
+        // Restore the label
         const labelSpan = document.createElement('span');
         labelSpan.className = 'spinnaker-pdf-trigger-label';
         labelSpan.textContent = '\u00A0[' + getLocalizedText(classString, 'preview') + ']';
         link.appendChild(labelSpan);
+
         const dialogId = `spinnaker-dialog-pdf-${index}`;
         link.setAttribute('data-dialog-id', dialogId);
+        
         const dialog = document.createElement('dialog');
         dialog.id = dialogId;
         dialog.className = 'spinnaker-dialog-lightbox';
+
+        // Always append the mobile notice
+        const mobileNotice = document.createElement('div');
+        mobileNotice.className = 'spinnaker-mobile-notice';
+
+        const noticeP = document.createElement('p');
+        noticeP.textContent = getLocalizedText(classString, 'pdf_mobile_notice');
+        mobileNotice.appendChild(noticeP);
+
+        const openBtn = document.createElement('a');
+        openBtn.href = link.getAttribute('href');
+        openBtn.className = 'spinnaker-download-button';
+        openBtn.target = '_blank';
+        openBtn.textContent = getLocalizedText(classString, 'open_pdf');
+        mobileNotice.appendChild(openBtn);
+
+        dialog.appendChild(mobileNotice);
+
+        // Always append the iframe
+        const iframe = document.createElement('iframe');
+        iframe.src = link.getAttribute('href');
+        iframe.className = 'spinnaker-pdf-viewer';
+        dialog.appendChild(iframe);
+
         const downloadBtn = document.createElement('a');
         downloadBtn.className = 'spinnaker-download-button';
         downloadBtn.textContent = getLocalizedText(classString, 'download');
         downloadBtn.href = link.getAttribute('href');
         downloadBtn.setAttribute('download', '');
         dialog.appendChild(downloadBtn);
+
         const closeBtn = document.createElement('button');
         closeBtn.className = 'spinnaker-close-button';
         closeBtn.innerHTML = '&times;';
         closeBtn.setAttribute('aria-label', getLocalizedText(classString, 'close_dialog'));
         dialog.appendChild(closeBtn);
+        
         document.body.appendChild(dialog);
     }
+
+
 
     /**
      * Sets initial scroll position based on data-position and adds
@@ -464,7 +602,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (hasHorizontalScroll) {
                 const scrollLeftBtn = document.createElement('button');
                 scrollLeftBtn.className = 'spinnaker-scroll-button left';
-                scrollLeftBtn.innerHTML = '&lt;';
+                scrollLeftBtn.innerHTML = '<span class="spinnaker-scroll-icon" aria-hidden="true">&lt;</span>';
                 scrollLeftBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_left'));
                 scrollLeftBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ left: -200, behavior: 'smooth' });
@@ -473,7 +611,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 const scrollRightBtn = document.createElement('button');
                 scrollRightBtn.className = 'spinnaker-scroll-button right';
-                scrollRightBtn.innerHTML = '&gt;';
+                scrollRightBtn.innerHTML = '<span class="spinnaker-scroll-icon" aria-hidden="true">&gt;</span>';
                 scrollRightBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_right'));
                 scrollRightBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ left: 200, behavior: 'smooth' });
@@ -484,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (hasVerticalScroll) {
                 const scrollTopBtn = document.createElement('button');
                 scrollTopBtn.className = 'spinnaker-scroll-button up';
-                scrollTopBtn.innerHTML = '&#9650;'; // ▲
+                scrollTopBtn.innerHTML = '<span class="spinnaker-scroll-icon" aria-hidden="true">&lt;</span>';
                 scrollTopBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_up'));
                 scrollTopBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ top: -200, behavior: 'smooth' });
@@ -493,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 const scrollBottomBtn = document.createElement('button');
                 scrollBottomBtn.className = 'spinnaker-scroll-button down';
-                scrollBottomBtn.innerHTML = '&#9660;'; // ▼
+                scrollBottomBtn.innerHTML = '<span class="spinnaker-scroll-icon" aria-hidden="true">&lt;</span>';
                 scrollBottomBtn.setAttribute('aria-label', getLocalizedText(classString, 'scroll_down'));
                 scrollBottomBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ top: 200, behavior: 'smooth' });

@@ -2,7 +2,7 @@
 /*
 Plugin Name: Spinnaker Dialog Lightboxes
 Description: An accessible, keyboard-friendly lightbox for both images and PDFs using the HTML <code>dialog</code> element. Simply add the right class to any image or PDF link to create an instant lightbox!
-Version: 1.2.5
+Version: 1.3
 Author: Captain Accessible, SeaMonster Studios
 Author URI: https://seamonsterstudios.com/deneb-pulsipher/
 License: GPL2+
@@ -15,7 +15,7 @@ if (!defined("ABSPATH")) {
 }
 
 // Define plugin constants
-define( 'SPINNAKER_VERSION', '1.2' );
+define( 'SPINNAKER_VERSION', '1.3' );
 define( 'SPINNAKER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SPINNAKER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -24,6 +24,26 @@ require_once SPINNAKER_PLUGIN_PATH . "includes/enqueue-scripts.php";
 require_once SPINNAKER_PLUGIN_PATH . "includes/admin-page.php";
 require_once SPINNAKER_PLUGIN_PATH . "includes/ajax-handlers.php";
 
+/**
+ * Check if the server supports PDF to Image conversion.
+*/
+function spinnaker_supports_pdf_preview() {
+    return extension_loaded('imagick') && class_exists('Imagick');
+    }
+    
+/**
+ * Get the preview image for a PDF attachment.
+*/
+function spinnaker_get_pdf_preview_url($attachment_id) {
+    // Check for a custom meta field first (Manual Override)
+    $custom_preview = get_post_meta($attachment_id, 'spinnaker_custom_preview', true);
+    if ($custom_preview) return $custom_preview;
+    
+    // Fallback to standard WordPress thumbnail if available
+    $thumb = wp_get_attachment_image_src($attachment_id, 'medium');
+    return $thumb ? $thumb[0] : SPINNAKER_PLUGIN_URL . 'assets/pdf-icon.png';
+    }
+        
 /**
  * Runs on plugin activation.
  */
@@ -57,23 +77,3 @@ add_filter(
     "plugin_action_links_" . plugin_basename(__FILE__),
     "spinnaker_plugin_action_links",
 );
-
-/**
- * Output all custom CSS variables.
- * * REVIEW FIX: Moved from wp_head <style> tag to wp_add_inline_style()
- */
-function spinnaker_add_dynamic_styles()
-{
-    // Get Image settings
-    $img_height = get_option("spinnaker_img_trigger_height", "200");
-
-    $custom_css =
-        ":root{ --spinnaker-img-trigger-height: " .
-        esc_attr($img_height) .
-        "px; }";
-
-    // MATCHED: This now matches the handle 'spinnaker-lightbox-style'
-    // found in your existing includes/enqueue-scripts.php
-    wp_add_inline_style("spinnaker-lightbox-style", $custom_css);
-}
-add_action("wp_enqueue_scripts", "spinnaker_add_dynamic_styles", 20);

@@ -1,5 +1,5 @@
 /*
- * Spinnaker Dialog Lightboxes CSS v1.2
+ * Spinnaker Dialog Lightboxes CSS v1.3
  */
 .spinnaker-dialog-lightbox {
     position: relative;
@@ -51,6 +51,31 @@ dialog.spinnaker-dialog-lightbox .spinnaker-dialog-image {
     display: block;
     max-width: none;
     height: auto;
+    transition: filter 0.3s ease;
+}
+
+dialog.spinnaker-dialog-lightbox .spinnaker-dialog-image.spinnaker-is-loading {
+    filter: blur(6px);
+}
+
+dialog.spinnaker-dialog-lightbox .spinnaker-loading-badge {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: sans-serif;
+    font-size: 13px;
+    display: none;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.2px;
 }
 
 dialog.spinnaker-dialog-lightbox .spinnaker-download-button {
@@ -114,28 +139,60 @@ dialog.spinnaker-dialog-lightbox .spinnaker-credit-container a:hover {
 
 /* --- Scroll Buttons --- */
 
-dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button {
+dialog.spinnaker-dialog-lightbox > .spinnaker-scroll-button {
     position: absolute;
-    z-index: 3;
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s, color 0.2s;
-    user-select: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    cursor: pointer;
+    opacity: 0.7;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button:hover { 
-    background: #fff;
-    color: #000;
+/* Elevate on hover and keyboard focus */
+dialog.spinnaker-dialog-lightbox > .spinnaker-scroll-button:hover,
+dialog.spinnaker-dialog-lightbox > .spinnaker-scroll-button:focus-visible {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.75);
+    transform: scale(1.08);
+}
+
+/* High-contrast focus indicator for accessibility */
+dialog.spinnaker-dialog-lightbox > .spinnaker-scroll-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Base scroll icon presentation */
+dialog.spinnaker-dialog-lightbox .spinnaker-scroll-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 1.1em;
+    font-weight: 600;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Rotate &lt; (points left) 90deg clockwise to point UP */
+dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.up .spinnaker-scroll-icon {
+    transform: rotate(90deg);
+}
+
+/* Rotate &lt; (points left) 90deg counter-clockwise to point DOWN */
+dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.down .spinnaker-scroll-icon {
+    transform: rotate(-90deg);
 }
 
 dialog.spinnaker-dialog-lightbox .spinnaker-scroll-button.left { left: 20px; top: 50%; transform: translateY(-50%); }
@@ -166,6 +223,15 @@ dialog.spinnaker-dialog-lightbox .spinnaker-pdf-viewer {
     border: none;
     overflow: hidden;
     line-height: 0;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.spinnaker-image-trigger img {
+    object-fit: cover;
+    max-width: 100%;
+    height: auto;
+    width: auto;
 }
 .spinnaker-image-trigger-label {
     position: absolute;
@@ -181,8 +247,7 @@ dialog.spinnaker-dialog-lightbox .spinnaker-pdf-viewer {
     pointer-events: none;
 }
 
-.pdf-lightbox-trigger .spinnaker-pdf-trigger-label,
-.pdf-lightbox-trigger-container .spinnaker-pdf-trigger-label {
+[class*='pdf-lightbox-trigger'] .spinnaker-pdf-trigger-label {
     font-size: 0.8em;
     color: #6c757d;
 }
@@ -205,3 +270,36 @@ dialog.spinnaker-dialog-lightbox .spinnaker-image-wrapper::-webkit-scrollbar { w
 dialog.spinnaker-dialog-lightbox .spinnaker-image-wrapper::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 10px; }
 dialog.spinnaker-dialog-lightbox .spinnaker-image-wrapper::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.5); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
 dialog.spinnaker-dialog-lightbox .spinnaker-image-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.7); }
+
+/* Mobile-specific layout for the dialog */
+@media (max-width: 600px) {
+    dialog.spinnaker-dialog-lightbox {
+        width: 90vw !important;
+        max-height: 90vh !important;
+        padding: 20px !important;
+    }
+
+    dialog.spinnaker-dialog-lightbox .spinnaker-pdf-viewer {
+        display: none !important;
+    }
+
+    dialog.spinnaker-dialog-lightbox .spinnaker-mobile-notice {
+        display: flex !important;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        text-align: center;
+    }
+    /* Hide the desktop download button and iframe */
+    dialog.spinnaker-dialog-lightbox .spinnaker-download-button:not(.spinnaker-mobile-notice .spinnaker-download-button),
+    dialog.spinnaker-dialog-lightbox .spinnaker-pdf-viewer {
+        display: none !important;
+    }
+}
+
+
+
+/* Ensure notice is hidden by default on desktop */
+dialog.spinnaker-dialog-lightbox .spinnaker-mobile-notice {
+    display: none;
+}
