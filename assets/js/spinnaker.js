@@ -480,17 +480,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     figElement.appendChild(node.cloneNode(true));
                 });
 
-                // Ensure all links open in a new tab and inform the user
-                figElement.querySelectorAll('a').forEach(a => {
-                    a.setAttribute('target', '_blank');
-                    a.setAttribute('rel', 'noopener noreferrer');
-
-                    const notice = document.createElement('span');
-                    notice.className = 'spinnaker-new-tab-notice';
-                    notice.textContent = ` (${getLocalizedText(classString, 'opens_new_tab')})`;
-                    a.appendChild(notice);
-                });
-
                 creditContainer.appendChild(figElement);
                 if (dataCredit) {
                     const separator = document.createElement('span');
@@ -512,6 +501,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 creditElement.innerHTML = dataCredit;
                 creditContainer.appendChild(creditElement);
             }
+            // Ensure all links inside the credit container open in a new tab and inform the user
+            const newTabSvg = '<svg class="spinnaker-new-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: inline-block; vertical-align: -0.125em; margin-left: 0.2em;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>';
+            creditContainer.querySelectorAll('a').forEach(a => {
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+                a.insertAdjacentHTML('beforeend', newTabSvg);
+
+                const notice = document.createElement('span');
+                notice.className = 'screen-reader-description';
+                notice.textContent = ` (${getLocalizedText(classString, 'opens_new_tab')})`;
+                a.appendChild(notice);
+            });
             dialog.appendChild(creditContainer);
         }
         document.body.appendChild(dialog);

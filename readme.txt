@@ -4,7 +4,7 @@ Tags: lightbox, pdf, image, accessible, popup
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,20 +45,23 @@ Spinnaker is a lightweight, modern, and highly accessible plugin that turns any 
 
 ### Image Lightbox
 
-To make an image open in a lightbox, add the class `image-lightbox-trigger` to the `<img>` tag itself.
+**For Gutenberg Block Editor (Recommended):**
+1. Select any **Image** block in the editor.
+2. In the block sidebar's first tab (**Media / Content**), open the **Spinnaker Lightbox** panel and toggle **Make lightbox** on.
+3. Switch to the block sidebar's second tab (**Settings**, the gear icon) to customize your lightbox options:
+   * **Initial Scroll Position:** Choose where oversized images start scrolled (`Center`, `Top`, `Bottom`, `Left`, or `Right`). It defaults to center.
+   * **Screen Reader Description:** Enter a longer visual description announced when the lightbox opens (automatically synced with the image's `title` attribute).
+   * **Caption / Image Attribution:** Prepopulated from your Media Library caption and synced with the block caption. Supports HTML links (e.g., `<a href="https://example.com">Photo by Jane Doe</a>`), which automatically open in a new tab with an accessible external-link indicator.
 
-**For Gutenberg Block Editor:**
-Gutenberg wraps images in a `<figure>` element. Add the class `image-lightbox-trigger-container` to the figure wrapper: Select the image block, open the "Advanced" panel in the block settings, and add `image-lightbox-trigger-container` to the "Additional CSS class(es)" field. For screen reader descriptions, you can use the image's "Title" field (available in the image block settings). For advanced features like credits and positioning, switch to HTML editing mode.
+**For Classic Editor, Custom HTML, & Page Builders (like DIVI):**
+To make a standalone image open in a lightbox, add the class `image-lightbox-trigger` directly to the `<img>` tag. If you can only add a class to a wrapper container or page builder module, add `image-lightbox-trigger-container` to the container; Spinnaker will find the first image inside it and turn it into a lightbox.
 
-**For Page Builders (like DIVI):**
-If you can only add a class to the container/module holding the image, add the class `image-lightbox-trigger-container` to the container. The plugin will find the first image inside it and turn it into a lightbox.
+**Optional HTML Attributes (for manual HTML usage):**
 
-**Optional Attributes (add to the `<img>` tag):**
-
-* `data-description="…"`: A longer description for screen readers. *Note: Users of Gutenberg and other page builders that don't allow custom attributes to be added can use the image's "Title" field. The plugin will automatically use the title text for the screen reader description and remove the title attribute from the image to prevent duplicate announcements.*
-* `data-credit="…"`: The text for the credit placard. *Requires HTML editing mode in Gutenberg.*
-* `data-credit-link="…"`: A URL to make the entire credit placard a link. *Requires HTML editing mode in Gutenberg.*
-* `data-position="…"`: Set the initial scroll position. Options: `top`, `bottom`, `left`, `right`, or `center` (default). *Requires HTML editing mode in Gutenberg.*
+* `data-description="…"`: A longer description for screen readers (if omitted, Spinnaker falls back to the image's `title` attribute and removes `title` on load to prevent duplicate announcements).
+* `data-credit="…"`: The text or HTML for the credit placard (supports `<a>` links).
+* `data-credit-link="…"`: A URL to make a whole plain-text credit placard a link.
+* `data-position="…"`: Set the initial scroll position (`top`, `bottom`, `left`, `right`, or `center` default).
 
 **Localization:**
 To translate the UI text, add a language-specific class like `-es` (for Spanish) to the trigger class (e.g., `image-lightbox-trigger-es`).
@@ -118,6 +121,13 @@ Yes. Accessibility is a core feature. Spinnaker uses a native HTML `<dialog>` el
 5. The Settings page where you can view view/download statistics and configure plugin options.
 
 == Changelog ==
+
+= 1.4 =
+* Feature: Native Gutenberg Image block integration — toggle "Make lightbox" directly in the block's Media panel without manually adding CSS classes.
+* Feature: Added Gutenberg Settings panel controls for initial scroll position, a multi-line Screen Reader Description field (synced to the image title attribute), and an HTML-capable Caption / Image Attribution field synced with the block caption.
+* Accessibility: Replaced verbose "(opens in a new tab)" visual text on credit/attribution links with a compact external-link SVG icon while preserving screen-reader-only announcements.
+* Fix: Resolved an issue where PDF download counts did not increment when clicking the desktop Download button inside the lightbox.
+* Compatibility: Tested and verified with WordPress 7.2 and PHP 8.6.
 
 = 1.3.1 =
 * Compatibility: Tested and verified with WordPress 7.2 and PHP 8.6.

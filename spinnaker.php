@@ -2,7 +2,7 @@
 /*
 Plugin Name: Spinnaker Dialog Lightboxes
 Description: An accessible, keyboard-friendly lightbox for both images and PDFs using the HTML <code>dialog</code> element. Simply add the right class to any image or PDF link to create an instant lightbox!
-Version: 1.3.1
+Version: 1.4
 Author: Captain Accessible, SeaMonster Studios
 Author URI: https://seamonsterstudios.com/deneb-pulsipher/
 License: GPL2+
@@ -15,7 +15,7 @@ if (!defined("ABSPATH")) {
 }
 
 // Define plugin constants
-define( 'SPINNAKER_VERSION', '1.3.1' );
+define( 'SPINNAKER_VERSION', '1.4' );
 define( 'SPINNAKER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SPINNAKER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -77,3 +77,35 @@ add_filter(
     "plugin_action_links_" . plugin_basename(__FILE__),
     "spinnaker_plugin_action_links",
 );
+
+/**
+ * Inject Spinnaker lightbox class and attributes into core/image blocks on render.
+ */
+function spinnaker_render_image_block( $block_content, $block ) {
+    if ( empty( $block['attrs']['spinnakerLightbox'] ) ) {
+        return $block_content;
+    }
+
+    if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+        return $block_content;
+    }
+
+    $tags = new WP_HTML_Tag_Processor( $block_content );
+
+    // Add container trigger class to the outer <figure>
+    if ( $tags->next_tag( 'figure' ) ) {
+        $tags->add_class( 'image-lightbox-trigger-container' );
+    }
+
+    // Add data-position attribute to the inner <img> if non-default
+    $allowed_positions = array( 'top', 'bottom', 'left', 'right', 'center' );
+    $position = isset( $block['attrs']['spinnakerPosition'] ) ? $block['attrs']['spinnakerPosition'] : 'center';
+    if ( $position && $position !== 'center' && in_array( $position, $allowed_positions, true ) ) {
+        if ( $tags->next_tag( 'img' ) ) {
+            $tags->set_attribute( 'data-position', $position );
+        }
+    }
+
+    return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'spinnaker_render_image_block', 10, 2 );

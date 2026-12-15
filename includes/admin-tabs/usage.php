@@ -15,25 +15,27 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 <h2><?php esc_html_e( 'How to Use Spinnaker', 'spinnaker-dialog-lightboxes' ); ?></h2>
 
 <h3><?php esc_html_e( 'Image Lightbox', 'spinnaker-dialog-lightboxes' ); ?></h3>
-<p>
+<p><strong><?php esc_html_e( 'For Gutenberg Block Editor (Recommended):', 'spinnaker-dialog-lightboxes' ); ?></strong></p>
+<ol>
+    <li><?php esc_html_e( 'Select any Image block in the editor.', 'spinnaker-dialog-lightboxes' ); ?></li>
+    <li><?php esc_html_e( 'In the block sidebar\'s first tab (Media / Content), open the Spinnaker Lightbox panel and toggle "Make lightbox" on.', 'spinnaker-dialog-lightboxes' ); ?></li>
+    <li><?php esc_html_e( 'Switch to the block sidebar\'s second tab (Settings, the gear icon) to customize your lightbox options:', 'spinnaker-dialog-lightboxes' ); ?>
+        <ul>
+            <li><strong><?php esc_html_e( 'Initial Scroll Position:', 'spinnaker-dialog-lightboxes' ); ?></strong> <?php esc_html_e( 'Choose where oversized images start scrolled (Center, Top, Bottom, Left, or Right).', 'spinnaker-dialog-lightboxes' ); ?></li>
+            <li><strong><?php esc_html_e( 'Screen Reader Description:', 'spinnaker-dialog-lightboxes' ); ?></strong> <?php esc_html_e( 'Enter a longer visual description announced when the lightbox opens (automatically synced with the image\'s title attribute).', 'spinnaker-dialog-lightboxes' ); ?></li>
+            <li><strong><?php esc_html_e( 'Caption / Image Attribution:', 'spinnaker-dialog-lightboxes' ); ?></strong> <?php
+                /* translators: %s: HTML anchor example */
+                $spinnaker_usage_credit_help = esc_html__( 'Prepopulated from your Media Library caption and synced with the block caption. Supports HTML links (e.g., %s), which automatically open in a new tab with an accessible external-link icon.', 'spinnaker-dialog-lightboxes' );
+                echo wp_kses_post( sprintf( $spinnaker_usage_credit_help, '<code>&lt;a href="https://example.com"&gt;Photo by Jane Doe&lt;/a&gt;</code>' ) );
+            ?></li>
+        </ul>
+    </li>
+</ol>
+<p><strong><?php esc_html_e( 'For Classic Editor, Custom HTML, & Page Builders (like DIVI):', 'spinnaker-dialog-lightboxes' ); ?></strong> 
     <?php
-    /* translators: 1: class name, 2: HTML tag */
-    $spinnaker_usage_text_1 = esc_html__( 'To make an image open in a lightbox, add the class %1$s to the %2$s tag itself.', 'spinnaker-dialog-lightboxes' );
-    echo wp_kses_post( sprintf( $spinnaker_usage_text_1, '<code>image-lightbox-trigger</code>', '<code>&lt;img&gt;</code>' ) );
-    ?>
-</p>
-<p><strong><?php esc_html_e( 'For Gutenberg Block Editor:', 'spinnaker-dialog-lightboxes' ); ?></strong> 
-    <?php
-    /* translators: 1: HTML tag, 2: class name */
-    $spinnaker_usage_text_2 = esc_html__( 'Gutenberg wraps images in a %1$s element. Add the class %2$s to the figure wrapper: Select the image block, open the "Advanced" panel in the block settings, and add %2$s to the "Additional CSS class(es)" field.', 'spinnaker-dialog-lightboxes' );
-    echo wp_kses_post( sprintf( $spinnaker_usage_text_2, '<code>&lt;figure&gt;</code>', '<code>image-lightbox-trigger-container</code>' ) );
-    ?>
-</p>
-<p><strong><?php esc_html_e( 'For Page Builders (like DIVI):', 'spinnaker-dialog-lightboxes' ); ?></strong> 
-    <?php
-    /* translators: 1: class name */
-    $spinnaker_usage_text_3 = esc_html__( 'If you can only add a class to the container/module holding the image, add the class %1$s to the container. The plugin will find the first image inside it and turn it into a lightbox.', 'spinnaker-dialog-lightboxes' );
-    echo wp_kses_post( sprintf( $spinnaker_usage_text_3, '<code>image-lightbox-trigger-container</code>' ) );
+    /* translators: 1: class name, 2: HTML tag, 3: container class name */
+    $spinnaker_usage_text_1 = esc_html__( 'To make a standalone image open in a lightbox, add the class %1$s directly to the %2$s tag. If you can only add a class to a wrapper container or page builder module, add %3$s to the container—Spinnaker will find the first image inside it and turn it into a lightbox.', 'spinnaker-dialog-lightboxes' );
+    echo wp_kses_post( sprintf( $spinnaker_usage_text_1, '<code>image-lightbox-trigger</code>', '<code>&lt;img&gt;</code>', '<code>image-lightbox-trigger-container</code>' ) );
     ?>
 </p>
 <div class="spinnaker-settings-section" style="background: #f0f6fc; border-left: 4px solid #72aee6; padding: 12px 16px; margin: 20px 0;">
@@ -60,8 +62,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 </ul>
 
 <div style="background-color: #fff8e1; border-left: 4px solid #ffb300; padding: 12px; margin: 20px 0;">
-    <strong>⚠️ <?php esc_html_e( 'Notice for Gutenberg Users:', 'spinnaker-dialog-lightboxes' ); ?></strong>
-    <p style="margin: 4px 0 0 0; font-size: 0.95em; line-height: 1.4;"><?php esc_html_e( 'Adding custom data attributes via Gutenberg\'s "Edit as HTML" mode will cause "Unexpected or invalid content" block validation errors. The optional attributes below are best used inside Custom HTML blocks, standard theme templates, or classic builder systems.', 'spinnaker-dialog-lightboxes' ); ?></p>
+    <strong>⚠️ <?php esc_html_e( 'Note on Manual HTML Attributes:', 'spinnaker-dialog-lightboxes' ); ?></strong>
+    <p style="margin: 4px 0 0 0; font-size: 0.95em; line-height: 1.4;"><?php esc_html_e( 'In Gutenberg, always use the Spinnaker Lightbox sidebar controls rather than editing block HTML directly, as manual changes in "Edit as HTML" mode can trigger block validation warnings. The optional data-* attributes below are intended for Custom HTML blocks, theme templates, and classic builders.', 'spinnaker-dialog-lightboxes' ); ?></p>
 </div>
 
 <h4>
@@ -80,29 +82,33 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     </li>
     <li><code>data-credit="..."</code>: 
         <?php
-        $spinnaker_usage_text_8 = esc_html__( 'The text for the credit placard displayed inside the lightbox.', 'spinnaker-dialog-lightboxes' );
+        $spinnaker_usage_text_8 = esc_html__( 'The text or HTML for the credit placard displayed inside the lightbox (supports anchor links).', 'spinnaker-dialog-lightboxes' );
         echo wp_kses_post( $spinnaker_usage_text_8 );
         ?>
     </li>
     <li><code>data-credit-link="..."</code>: 
         <?php
-        $spinnaker_usage_text_9 = esc_html__( 'A URL to make the entire credit placard a clickable link.', 'spinnaker-dialog-lightboxes' );
+        $spinnaker_usage_text_9 = esc_html__( 'A URL to make a plain-text credit placard a clickable link.', 'spinnaker-dialog-lightboxes' );
         echo wp_kses_post( $spinnaker_usage_text_9 );
         ?>
     </li>
     <li><code>data-position="..."</code>: <?php 
         $spinnaker_position_options = [
+            '<code>top</code>',
+            '<code>bottom</code>',
             '<code>left</code>',
             '<code>right</code>',
             '<code>center</code> (default)'
         ];
-        /* translators: 1-3: position options */
-        $spinnaker_position_format = esc_html__('Set the initial scroll position for oversized images. Supported options: %1$s, %2$s, or %3$s.', 'spinnaker-dialog-lightboxes');
+        /* translators: 1-5: position options */
+        $spinnaker_position_format = esc_html__('Set the initial scroll position for oversized images. Supported options: %1$s, %2$s, %3$s, %4$s, or %5$s.', 'spinnaker-dialog-lightboxes');
         $spinnaker_position_text = sprintf(
             $spinnaker_position_format,
             $spinnaker_position_options[0],
             $spinnaker_position_options[1],
-            $spinnaker_position_options[2]
+            $spinnaker_position_options[2],
+            $spinnaker_position_options[3],
+            $spinnaker_position_options[4]
         );
         echo wp_kses_post( $spinnaker_position_text );
     ?></li>
@@ -170,7 +176,13 @@ echo esc_html( $spinnaker_pdf_example );
     <li><strong><?php esc_html_e( 'Credit Text:', 'spinnaker-dialog-lightboxes' ); ?></strong> <code>.spinnaker-credit-container .spinnaker-image-credit</code></li>
     <li><strong><?php esc_html_e( 'PDF Preview Label:', 'spinnaker-dialog-lightboxes' ); ?></strong> <code>.spinnaker-pdf-trigger-label</code></li>
 </ul>
-<p><em><?php esc_html_e( 'Tip: The description text is visually hidden (screen-reader only) by default. If you wish to make it visible, you can target <code>.screen-reader-description</code> inside the dialog, but you will need to reset the clip-path properties.', 'spinnaker-dialog-lightboxes' ); ?></em></p>
+<p><em>
+    <?php
+    /* translators: %s: CSS class name */
+    $spinnaker_usage_css_tip = esc_html__( 'Tip: The description text is visually hidden (screen-reader only) by default. If you wish to make it visible, you can target %s inside the dialog, but you will need to reset the clip-path properties.', 'spinnaker-dialog-lightboxes' );
+    echo wp_kses_post( sprintf( $spinnaker_usage_css_tip, '<code>.screen-reader-description</code>' ) );
+    ?>
+</em></p>
 
 <h4><?php esc_html_e( 'Example Custom CSS:', 'spinnaker-dialog-lightboxes' ); ?></h4>
 <pre><code><?php

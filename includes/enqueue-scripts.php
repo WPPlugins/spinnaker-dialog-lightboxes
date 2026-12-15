@@ -81,3 +81,20 @@ function spinnaker_enqueue_admin_scripts( $hook ) {
     );
 }
 add_action( 'admin_enqueue_scripts', 'spinnaker_enqueue_admin_scripts' );
+
+/**
+ * Enqueues Gutenberg block editor enhancements for core/image.
+ */
+function spinnaker_enqueue_block_editor_assets() {
+    $js_file    = 'assets/js/spinnaker-editor.js';
+    $js_version = file_exists( SPINNAKER_PLUGIN_PATH . $js_file ) ? filemtime( SPINNAKER_PLUGIN_PATH . $js_file ) : SPINNAKER_VERSION;
+
+    wp_enqueue_script(
+        'spinnaker-block-editor',
+        SPINNAKER_PLUGIN_URL . $js_file,
+        array( 'wp-blocks', 'wp-element', 'wp-compose', 'wp-block-editor', 'wp-components', 'wp-hooks', 'wp-i18n' ),
+        $js_version,
+        true
+    );
+}
+add_action( 'enqueue_block_editor_assets', 'spinnaker_enqueue_block_editor_assets' );
