@@ -2,6 +2,9 @@
 /**
  * Enqueues the plugin's scripts and stylesheets.
  */
+
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 function spinnaker_enqueue_scripts() {
     $css_file    = 'assets/css/spinnaker.css';
     $css_version = file_exists( SPINNAKER_PLUGIN_PATH . $css_file ) ? filemtime( SPINNAKER_PLUGIN_PATH . $css_file ) : SPINNAKER_VERSION;

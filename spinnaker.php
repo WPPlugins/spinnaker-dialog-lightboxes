@@ -2,7 +2,7 @@
 /*
 Plugin Name: Spinnaker Dialog Lightboxes
 Description: An accessible, keyboard-friendly lightbox for both images and PDFs using the HTML <code>dialog</code> element. Simply add the right class to any image or PDF link to create an instant lightbox!
-Version: 1.3
+Version: 1.3.1
 Author: Captain Accessible, SeaMonster Studios
 Author URI: https://seamonsterstudios.com/deneb-pulsipher/
 License: GPL2+
@@ -15,7 +15,7 @@ if (!defined("ABSPATH")) {
 }
 
 // Define plugin constants
-define( 'SPINNAKER_VERSION', '1.3' );
+define( 'SPINNAKER_VERSION', '1.3.1' );
 define( 'SPINNAKER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SPINNAKER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 

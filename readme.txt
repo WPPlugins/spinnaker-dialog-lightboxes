@@ -2,9 +2,9 @@
 Contributors: seamonsterdeneb
 Tags: lightbox, pdf, image, accessible, popup
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -118,6 +118,10 @@ Yes. Accessibility is a core feature. Spinnaker uses a native HTML `<dialog>` el
 5. The Settings page where you can view view/download statistics and configure plugin options.
 
 == Changelog ==
+
+= 1.3.1 =
+* Compatibility: Tested and verified with WordPress 7.2 and PHP 8.6.
+* Maintenance: Removed unused minified JavaScript files in favor of unminified source files.
 
 = 1.0 =
 * Initial public release.

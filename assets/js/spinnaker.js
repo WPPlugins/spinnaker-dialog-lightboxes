@@ -1,5 +1,5 @@
 /**
- * Spinnaker Dialog Lightboxes JS v1.3
+ * Spinnaker Dialog Lightboxes JS v1.3.1
  * Handles all frontend interactions for both image and PDF lightboxes.
  * Includes full accessibility (a11y), internationalization (i18n), and smart description detection.
  */
@@ -680,12 +680,17 @@ document.addEventListener('DOMContentLoaded', function() {
                     toggleBackgroundScrolling(true);
                     dialog.showModal();
 
-                    const downloadBtn = dialog.querySelector('.spinnaker-download-button');
-                    downloadBtn.focus();
+                    const downloadBtns = dialog.querySelectorAll('.spinnaker-download-button');
+                    const desktopDownloadBtn = dialog.querySelector(':scope > .spinnaker-download-button');
+                    if (desktopDownloadBtn) {
+                        desktopDownloadBtn.focus();
+                    }
 
-                    downloadBtn.addEventListener('click', function trackDownload() {
-                        trackPdfEvent('spinnaker_track_pdf_download', pdfFileName);
-                    }, { once: true });
+                    downloadBtns.forEach(btn => {
+                        btn.addEventListener('click', function trackDownload() {
+                            trackPdfEvent('spinnaker_track_pdf_download', pdfFileName);
+                        }, { once: true });
+                    });
                 }
             });
         });
