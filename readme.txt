@@ -4,7 +4,7 @@ Tags: lightbox, pdf, image, accessible, popup
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Spinnaker is a lightweight, modern, and highly accessible plugin that turns any 
 * Displays image credits as a "placard," with support for links.
 * Provides a "Download" button for the full-size image.
 * Fully localizable UI text in Spanish, Russian, Vietnamese, Simplified Chinese, Arabic, Korean, and Somali.
+* Works Great With Polly Alt: Want help writing standards-based alt text or detailed long descriptions for complex images? Pair Spinnaker with our companion plugin, Polly Alt, which adds AI-assisted text transcription directly inside Spinnaker's lightbox settings panel and Media Library workflows.
 
 **PDF Lightbox Features:**
 
@@ -122,6 +123,8 @@ Yes. Accessibility is a core feature. Spinnaker uses a native HTML `<dialog>` el
 
 == Changelog ==
 
+= 1.4.5 =
+* Feature: Integrate cleanly with Polly Alt plugin to permit Polly to also suggest extended screen reader descriptions of complex images.
 = 1.4 =
 * Feature: Native Gutenberg Image block integration — toggle "Make lightbox" directly in the block's Media panel without manually adding CSS classes.
 * Feature: Added Gutenberg Settings panel controls for initial scroll position, a multi-line Screen Reader Description field (synced to the image title attribute), and an HTML-capable Caption / Image Attribution field synced with the block caption.

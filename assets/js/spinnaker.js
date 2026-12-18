@@ -1,5 +1,5 @@
 /**
- * Spinnaker Dialog Lightboxes JS v1.3.1
+ * Spinnaker Dialog Lightboxes JS v1.4.5
  * Handles all frontend interactions for both image and PDF lightboxes.
  * Includes full accessibility (a11y), internationalization (i18n), and smart description detection.
  */
@@ -360,11 +360,32 @@ document.addEventListener('DOMContentLoaded', function() {
         const dialog = document.createElement('dialog');
         dialog.id = dialogId;
         dialog.className = 'spinnaker-dialog-lightbox';
-        dialog.setAttribute('aria-label', getLocalizedText(classString, 'image_dialog_label'));
 
-        // Strip WordPress dimension suffix (e.g., -150x150)
-        const fullSizeUrl = img.src.replace(/-\d+x\d+(?=\.[a-zA-Z0-9]{3,4}(?:$|\?))/i, '');
-        const hasHighRes = fullSizeUrl !== img.src;
+        const closeBtn = document.createElement('button');
+        closeBtn.id = `${dialogId}-close`;
+        closeBtn.className = 'spinnaker-close-button';
+        closeBtn.innerHTML = '&times;';
+        closeBtn.setAttribute('aria-label', getLocalizedText(classString, 'close_dialog'));
+        closeBtn.setAttribute('aria-labelledby', `${closeBtn.id} ${dialogId}-title`);
+        dialog.appendChild(closeBtn);
+
+        const srDesc = document.createElement('span');
+        srDesc.className = 'screen-reader-description';
+        let descText = img.getAttribute('data-description') || img.alt || '';
+        const titleText = img.getAttribute('title');
+        if (titleText && !img.getAttribute('data-description')) {
+            descText = titleText;
+            img.removeAttribute('title');
+        }
+        srDesc.textContent = `${getLocalizedText(classString, 'full_desc_prefix')} ${descText}`;
+        dialog.appendChild(srDesc);
+
+        const dialogTitle = document.createElement('h2');
+        dialogTitle.id = `${dialogId}-title`;
+        dialogTitle.className = 'screen-reader-description';
+        dialogTitle.textContent = getLocalizedText(classString, 'image_dialog_label');
+        dialog.appendChild(dialogTitle);
+        dialog.setAttribute('aria-labelledby', dialogTitle.id);
 
         // Build dialog DOM immediately with the current thumbnail (instant open, 0ms blank wait)
         const imageWrapper = document.createElement('div');
@@ -376,8 +397,70 @@ document.addEventListener('DOMContentLoaded', function() {
         imageWrapper.appendChild(dialogImage);
         dialog.appendChild(imageWrapper);
 
+        const dataCredit = img.getAttribute('data-credit') || '';
+        const creditLink = img.getAttribute('data-credit-link');
+        if (figcaptionElement || dataCredit) {
+            const creditContainer = document.createElement('div');
+            creditContainer.className = 'spinnaker-credit-container';
+            if (figcaptionElement) {
+                const figElement = document.createElement('span');
+                figElement.className = 'spinnaker-figcaption';
+
+                // Safely clone all child nodes (preserving <a>, <em>, etc. without innerHTML)
+                Array.from(figcaptionElement.childNodes).forEach(node => {
+                    figElement.appendChild(node.cloneNode(true));
+                });
+
+                creditContainer.appendChild(figElement);
+                if (dataCredit) {
+                    const separator = document.createElement('span');
+                    separator.className = 'spinnaker-credit-separator';
+                    separator.textContent = ' • ';
+                    creditContainer.appendChild(separator);
+                }
+            }
+            if (dataCredit) {
+                const hasLinks = /<a\s/i.test(dataCredit);
+                const useAnchor = creditLink && !hasLinks;
+                let creditElement = useAnchor ? document.createElement('a') : document.createElement('span');
+                if (useAnchor) {
+                    let processedLink = creditLink.trim();
+                    if (!processedLink.match(/^https?:\/\//i)) processedLink = 'https://' + processedLink.replace(/^\/\//, '');
+                    creditElement.href = processedLink;
+                }
+                creditElement.className = 'spinnaker-image-credit';
+                creditElement.innerHTML = dataCredit;
+                creditContainer.appendChild(creditElement);
+            }
+            // Ensure all links inside the credit container open in a new tab and inform the user
+            const newTabSvg = '<svg class="spinnaker-new-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: inline-block; vertical-align: -0.125em; margin-left: 0.2em;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>';
+            creditContainer.querySelectorAll('a').forEach(a => {
+                a.setAttribute('target', '_blank');
+                a.setAttribute('rel', 'noopener noreferrer');
+                a.insertAdjacentHTML('beforeend', newTabSvg);
+
+                const notice = document.createElement('span');
+                notice.className = 'screen-reader-description';
+                notice.textContent = ` (${getLocalizedText(classString, 'opens_new_tab')})`;
+                a.appendChild(notice);
+            });
+            dialog.appendChild(creditContainer);
+        }
+
+        const downloadBtn = document.createElement('a');
+        downloadBtn.className = 'spinnaker-download-button';
+        downloadBtn.textContent = getLocalizedText(classString, 'download');
+        downloadBtn.href = img.src;
+        downloadBtn.setAttribute('download', '');
+        dialog.appendChild(downloadBtn);
+
         // Loading badge overlay
         const loadingBadge = document.createElement('div');
+        
+        // Strip WordPress dimension suffix (e.g., -150x150)
+        const fullSizeUrl = img.src.replace(/-\d+x\d+(?=\.[a-zA-Z0-9]{3,4}(?:$|\?))/i, '');
+        const hasHighRes = fullSizeUrl !== img.src;
+        
         loadingBadge.className = 'spinnaker-loading-badge';
         loadingBadge.setAttribute('aria-live', 'polite');
         loadingBadge.textContent = getLocalizedText(classString, 'loading_high_res');
@@ -439,82 +522,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        const srDesc = document.createElement('span');
-        srDesc.className = 'screen-reader-description';
-        let descText = img.getAttribute('data-description') || img.alt || '';
-        const titleText = img.getAttribute('title');
-        if (titleText && !img.getAttribute('data-description')) {
-            descText = titleText;
-            img.removeAttribute('title');
-        }
-
-        srDesc.textContent = `${getLocalizedText(classString, 'full_desc_prefix')} ${descText}`;
-        srDesc.setAttribute('tabindex', '-1');
-        srDesc.style.outline = 'none';
-        dialog.appendChild(srDesc);
-
-        const downloadBtn = document.createElement('a');
-        downloadBtn.className = 'spinnaker-download-button';
-        downloadBtn.textContent = getLocalizedText(classString, 'download');
-        downloadBtn.href = img.src;
-        downloadBtn.setAttribute('download', '');
-        dialog.appendChild(downloadBtn);
-
-        const closeBtn = document.createElement('button');
-        closeBtn.className = 'spinnaker-close-button';
-        closeBtn.innerHTML = '&times;';
-        closeBtn.setAttribute('aria-label', getLocalizedText(classString, 'close_dialog'));
-        dialog.appendChild(closeBtn);
-
-        const dataCredit = img.getAttribute('data-credit') || '';
-        const creditLink = img.getAttribute('data-credit-link');
-        if (figcaptionElement || dataCredit) {
-            const creditContainer = document.createElement('div');
-            creditContainer.className = 'spinnaker-credit-container';
-            if (figcaptionElement) {
-                const figElement = document.createElement('span');
-                figElement.className = 'spinnaker-figcaption';
-                
-                // Safely clone all child nodes (preserving <a>, <em>, etc. without innerHTML)
-                Array.from(figcaptionElement.childNodes).forEach(node => {
-                    figElement.appendChild(node.cloneNode(true));
-                });
-
-                creditContainer.appendChild(figElement);
-                if (dataCredit) {
-                    const separator = document.createElement('span');
-                    separator.className = 'spinnaker-credit-separator';
-                    separator.textContent = ' • ';
-                    creditContainer.appendChild(separator);
-                }
-            }
-            if (dataCredit) {
-                const hasLinks = /<a\s/i.test(dataCredit);
-                const useAnchor = creditLink && !hasLinks;
-                let creditElement = useAnchor ? document.createElement('a') : document.createElement('span');
-                if (useAnchor) {
-                    let processedLink = creditLink.trim();
-                    if (!processedLink.match(/^https?:\/\//i)) processedLink = 'https://' + processedLink.replace(/^\/\//, '');
-                    creditElement.href = processedLink;
-                }
-                creditElement.className = 'spinnaker-image-credit';
-                creditElement.innerHTML = dataCredit;
-                creditContainer.appendChild(creditElement);
-            }
-            // Ensure all links inside the credit container open in a new tab and inform the user
-            const newTabSvg = '<svg class="spinnaker-new-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: inline-block; vertical-align: -0.125em; margin-left: 0.2em;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>';
-            creditContainer.querySelectorAll('a').forEach(a => {
-                a.setAttribute('target', '_blank');
-                a.setAttribute('rel', 'noopener noreferrer');
-                a.insertAdjacentHTML('beforeend', newTabSvg);
-
-                const notice = document.createElement('span');
-                notice.className = 'screen-reader-description';
-                notice.textContent = ` (${getLocalizedText(classString, 'opens_new_tab')})`;
-                a.appendChild(notice);
-            });
-            dialog.appendChild(creditContainer);
-        }
         document.body.appendChild(dialog);
     }
 
@@ -600,6 +607,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const hasHorizontalScroll = imageWrapper.scrollWidth > imageWrapper.clientWidth + 1;
             const hasVerticalScroll = imageWrapper.scrollHeight > imageWrapper.clientHeight + 1;
 
+            let insertAfter = imageWrapper;
+            const insertScrollBtn = (btn) => {
+                insertAfter.insertAdjacentElement('afterend', btn);
+                insertAfter = btn;
+            };
+
             if (hasHorizontalScroll) {
                 const scrollLeftBtn = document.createElement('button');
                 scrollLeftBtn.className = 'spinnaker-scroll-button left';
@@ -608,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 scrollLeftBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ left: -200, behavior: 'smooth' });
                 });
-                dialog.appendChild(scrollLeftBtn);
+                insertScrollBtn(scrollLeftBtn);
 
                 const scrollRightBtn = document.createElement('button');
                 scrollRightBtn.className = 'spinnaker-scroll-button right';
@@ -617,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 scrollRightBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ left: 200, behavior: 'smooth' });
                 });
-                dialog.appendChild(scrollRightBtn);
+                insertScrollBtn(scrollRightBtn);
             }
 
             if (hasVerticalScroll) {
@@ -628,7 +641,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 scrollTopBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ top: -200, behavior: 'smooth' });
                 });
-                dialog.appendChild(scrollTopBtn);
+                insertScrollBtn(scrollTopBtn);
 
                 const scrollBottomBtn = document.createElement('button');
                 scrollBottomBtn.className = 'spinnaker-scroll-button down';
@@ -637,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 scrollBottomBtn.addEventListener('click', () => {
                     imageWrapper.scrollBy({ top: 200, behavior: 'smooth' });
                 });
-                dialog.appendChild(scrollBottomBtn);
+                insertScrollBtn(scrollBottomBtn);
             }
         });
     }
@@ -655,9 +668,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (imageWrapper && originalImg) {
                         setupImageControls(dialog, imageWrapper, originalImg, originalImg.className);
                     }
-                    const descSpan = dialog.querySelector('.screen-reader-description');
-                    if (descSpan) descSpan.focus();
-                    else dialog.querySelector('.spinnaker-download-button').focus();
+                    const closeBtn = dialog.querySelector('.spinnaker-close-button');
+                    requestAnimationFrame(() => {
+                        if (closeBtn) closeBtn.focus();
+                    });
                 }
             });
         });
@@ -700,6 +714,25 @@ document.addEventListener('DOMContentLoaded', function() {
             dialog.querySelector('.spinnaker-close-button').addEventListener('click', () => dialog.close());
             dialog.addEventListener('click', (e) => {
                 if (e.target === dialog) dialog.close();
+            });
+
+            dialog.addEventListener('keydown', (e) => {
+                if (e.key !== 'Tab') return;
+                const focusable = Array.from(dialog.querySelectorAll(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                )).filter(el => el.offsetParent !== null);
+                if (focusable.length === 0) return;
+
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             });
 
             dialog.addEventListener('close', () => {

@@ -93,6 +93,21 @@ function spinnaker_render_settings_page() {
             }
             ?>
         </div>
+
+        <?php if ( ! defined( 'POLLY_ALT_VERSION' ) ) : ?>
+            <div class="notice notice-info inline" style="margin-top: 20px; padding: 12px 16px;">
+                <p>
+                    <strong>🦜 <?php esc_html_e( 'Need help writing alt text & long descriptions?', 'spinnaker-dialog-lightboxes' ); ?></strong><br>
+                    <?php
+                    printf(
+                        /* translators: %s: link to search for Polly Alt in WordPress */
+                        esc_html__( 'Install our companion plugin, %s, to generate standards-based alternative text and complete, structured transcriptions right inside Spinnaker\'s Screen Reader Description field.', 'spinnaker-dialog-lightboxes' ),
+                        '<a href="' . esc_url( admin_url( 'plugin-install.php?s=Polly+Alt&tab=search&type=term' ) ) . '"><strong>' . esc_html__( 'Polly Alt', 'spinnaker-dialog-lightboxes' ) . '</strong></a>'
+                    );
+                    ?>
+                </p>
+            </div>
+        <?php endif; ?>
     </div>
     <?php
 }

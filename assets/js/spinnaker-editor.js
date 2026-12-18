@@ -94,6 +94,28 @@
                 } );
             }
 
+            // When lightbox is enabled and Screen Reader Description (title) is empty,
+            // pull the attachment's native Description (post_content) as the default.
+            useEffect( function () {
+                if ( ! spinnakerLightbox || ! attributes.id || ( title && title.trim() !== '' ) ) {
+                    return;
+                }
+                if ( wp.media && wp.media.attachment ) {
+                    const attachment = wp.media.attachment( attributes.id );
+                    const applyDesc = function () {
+                        const nativeDesc = ( attachment.get( 'description' ) || '' ).trim();
+                        if ( nativeDesc ) {
+                            setAttributes( { title: nativeDesc } );
+                        }
+                    };
+                    if ( attachment.get( 'description' ) !== undefined ) {
+                        applyDesc();
+                    } else {
+                        attachment.fetch().done( applyDesc );
+                    }
+                }
+            }, [ spinnakerLightbox, attributes.id ] );
+
             return el(
                 Fragment,
                 null,
@@ -150,12 +172,16 @@
                             el( TextareaControl, {
                                 label: __( 'Screen Reader Description', 'spinnaker-dialog-lightboxes' ),
                                 help: __(
-                                    'Syncs with the image Title attribute. Use for longer visual descriptions announced when the lightbox opens.',
+                                    'Syncs with the image Title attribute (converted to data-description on the frontend). Use for longer visual descriptions announced when the lightbox opens.',
                                     'spinnaker-dialog-lightboxes'
                                 ),
                                 rows: 4,
                                 value: title || '',
                                 onChange: onDescriptionChange,
+                            } ),
+                            el( 'div', {
+                                className: 'polly-spinnaker-desc-slot',
+                                'data-attachment-id': attributes.id || '',
                             } ),
                             el( TextareaControl, {
                                 label: __( 'Caption / Image Attribution', 'spinnaker-dialog-lightboxes' ),

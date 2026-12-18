@@ -2,7 +2,7 @@
 /*
 Plugin Name: Spinnaker Dialog Lightboxes
 Description: An accessible, keyboard-friendly lightbox for both images and PDFs using the HTML <code>dialog</code> element. Simply add the right class to any image or PDF link to create an instant lightbox!
-Version: 1.4
+Version: 1.4.5
 Author: Captain Accessible, SeaMonster Studios
 Author URI: https://seamonsterstudios.com/deneb-pulsipher/
 License: GPL2+
@@ -15,7 +15,7 @@ if (!defined("ABSPATH")) {
 }
 
 // Define plugin constants
-define( 'SPINNAKER_VERSION', '1.4' );
+define( 'SPINNAKER_VERSION', '1.4.5' );
 define( 'SPINNAKER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'SPINNAKER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -98,11 +98,27 @@ function spinnaker_render_image_block( $block_content, $block ) {
     }
 
     // Add data-position attribute to the inner <img> if non-default
-    $allowed_positions = array( 'top', 'bottom', 'left', 'right', 'center' );
-    $position = isset( $block['attrs']['spinnakerPosition'] ) ? $block['attrs']['spinnakerPosition'] : 'center';
-    if ( $position && $position !== 'center' && in_array( $position, $allowed_positions, true ) ) {
-        if ( $tags->next_tag( 'img' ) ) {
-            $tags->set_attribute( 'data-position', $position );
+    $allowed_positions = array( 'top', 'bottom', 'left', 'right', 'center' );$position = isset( $block['attrs']['spinnakerPosition'] ) ?$block['attrs']['spinnakerPosition'] : 'center';
+    if ( $tags->next_tag( 'img' ) ) {
+        if ( $position &&$position !== 'center' && in_array( $position,$allowed_positions, true ) ) {
+            $tags->set_attribute( 'data-position',$position );
+        }
+
+        // Move block title (or attachment Description / post_content) to data-description
+        // and strip title so it never renders as a tooltip or redundant screen reader attribute.
+        $description = '';
+        if ( ! empty( $block['attrs']['title'] ) ) {
+            $description = (string)$block['attrs']['title'];
+        } elseif ( $tags->get_attribute( 'title' ) ) {
+            $description = (string)$tags->get_attribute( 'title' );
+        } elseif ( ! empty( $block['attrs']['id'] ) ) {
+            $attachment = get_post( absint($block['attrs']['id'] ) );
+            if ( $attachment && 'attachment' === $attachment->post_type && '' !== trim($attachment->post_content ) ) {
+                $description = wp_strip_all_tags($attachment->post_content );
+            }
+        }
+
+        if ( '' !== trim( $description ) ) {$tags->set_attribute( 'data-description', $description );$tags->remove_attribute( 'title' );
         }
     }
 
